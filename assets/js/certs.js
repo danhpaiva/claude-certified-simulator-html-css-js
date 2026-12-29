@@ -102,7 +102,8 @@ export function certConfigProblems(cert) {
   if (!(cert.passReference > 0 && cert.passReference < 1)) problems.push(`${where} passReference deve estar entre 0 e 1`);
   if (!cert.manifest || !cert.examsDir) problems.push(`${where} sem manifest/examsDir`);
   const ids = Object.keys(cert.domains || {});
-  if (ids.length !== 8) problems.push(`${where} esperava 8 domínios, achei ${ids.length}`);
+  const domainCount = cert.domainCount ?? 8; // os guias CCDV têm 8 domínios; CCAR-F declara 5 e CCAR-P, 7
+  if (ids.length !== domainCount) problems.push(`${where} esperava ${domainCount} domínios, achei ${ids.length}`);
   const sum = Object.values(cert.domains || {}).reduce((s, d) => s + (d.weight || 0), 0);
   if (Math.abs(sum - 100) > 0.11) problems.push(`${where} pesos dos domínios somam ${sum.toFixed(1)}, esperado 100`);
   for (const [id, d] of Object.entries(cert.domains || {})) {

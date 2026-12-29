@@ -2,7 +2,7 @@
   "name": "claude-certified-developer-simulator-html-css-js",
   "version": "1.0.0",
   "private": true,
-  "description": "Simulador estático (HTML, CSS e JS puros) para o Claude Certified Developer – Foundations (CCDV-F).",
+  "description": "Simulador estático (HTML, CSS e JS puros) para as certificações Claude Certified Developer e Architect.",
   "type": "module",
   "license": "MIT",
   "engines": {

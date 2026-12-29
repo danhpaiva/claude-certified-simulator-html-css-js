@@ -58,13 +58,15 @@ const question = (num, domain, stem, over = {}) => {
 const DOMAINS = { 1: 14.7, 2: 33.1, 3: 3.1, 4: 2.6, 5: 16.8, 6: 11.0, 7: 8.1, 8: 10.6 };
 const P_DOMAINS = { 1: 17, 2: 20, 3: 12, 4: 10, 5: 12, 6: 8, 7: 11, 8: 10 };
 
-// Configuração sintética das duas certificações (formato de data/certs.json). Os números de itens são pequenos de propósito:
+// Configuração sintética das certificações (formato de data/certs.json). Os números de itens são pequenos de propósito:
 // writeExam os mantém iguais ao simulado que acabou de escrever, assim cada teste só precisa descrever o defeito que quer provocar.
 const certConfig = (id, code, weights, manifest, examsDir) => ({
   id, code, name: { pt: code, en: code }, items: 4, scoredItems: 4, minutes: 120, passScaled: 720, scaleMin: 100, scaleMax: 1000, passReference: 0.72, guideUrl: null, manifest, examsDir,
   domains: Object.fromEntries(Object.entries(weights).map(([d, weight]) => [d, { name: { pt: `D${d}`, en: `D${d}` }, weight, skills: ['Skill', 'Outra'] }])),
 });
-const CERT = { f: 0, p: 1 }; // posição em certs.json
+const A_DOMAINS = { 1: 27, 2: 18, 3: 20, 4: 20, 5: 15 }; // CCAR-F: 5 domínios, declarados em domainCount
+const AP_DOMAINS = { 1: 18, 2: 13, 3: 21, 4: 17, 5: 16, 6: 7, 7: 8 }; // CCAR-P: 7 domínios
+const CERT = { f: 0, p: 1, a: 2, ap: 3 }; // posição em certs.json
 const examsFile = (cert) => (cert === 'ccdv-p' ? 'data/ccdv-p/exams.json' : 'data/exams.json');
 const examsDirOf = (cert) => (cert === 'ccdv-p' ? 'data/ccdv-p/exams' : 'data/exams');
 
@@ -89,7 +91,9 @@ function writeExam(root, id, questions, extra = {}, cert = id.startsWith('P-') ?
 function makeRepo() {
   const root = mkdtempSync(join(tmpdir(), 'ccdv-validators-'));
   created.push(root);
-  write(root, 'data/certs.json', JSON.stringify({ version: 1, certs: [certConfig('ccdv-f', 'CCDV-F', DOMAINS, 'data/exams.json', 'data/exams'), certConfig('ccdv-p', 'CCDV-P', P_DOMAINS, 'data/ccdv-p/exams.json', 'data/ccdv-p/exams')] }));
+  write(root, 'data/certs.json', JSON.stringify({ version: 1, certs: [certConfig('ccdv-f', 'CCDV-F', DOMAINS, 'data/exams.json', 'data/exams'), certConfig('ccdv-p', 'CCDV-P', P_DOMAINS, 'data/ccdv-p/exams.json', 'data/ccdv-p/exams'), { ...certConfig('ccar-f', 'CCAR-F', A_DOMAINS, 'data/ccar-f/exams.json', 'data/ccar-f/exams'), domainCount: 5 }, { ...certConfig('ccar-p', 'CCAR-P', AP_DOMAINS, 'data/ccar-p/exams.json', 'data/ccar-p/exams'), domainCount: 7 }] }));
+  write(root, 'data/ccar-p/exams.json', JSON.stringify({ exams: [] }));
+  write(root, 'data/ccar-f/exams.json', JSON.stringify({ exams: [] }));
   write(root, 'data/exams.json', JSON.stringify({ exams: [] }));
   write(root, 'data/ccdv-p/exams.json', JSON.stringify({ exams: [] })); // CCDV-P "em breve": zero simulados é um estado válido
   write(root, 'pdfs/dia1/sim1/prova.pdf', '%PDF-1.4');
@@ -139,13 +143,14 @@ test('validate-data: repositório válido passa', () => {
 const dataDefects = [
   ['nenhuma certificação com simulados', /nenhuma certificação tem simulados/, (r) => editJson(r, 'data/exams.json', (m) => { m.exams = []; })],
   ['só 7 domínios', /\[ccdv-f\] esperava 8 domínios, achei 7/, (r) => editJson(r, 'data/certs.json', (c) => { delete c.certs[CERT.f].domains[8]; })],
+  ['CCAR-F com 4 domínios, quando declara 5', /\[ccar-f\] esperava 5 domínios, achei 4/, (r) => editJson(r, 'data/certs.json', (c) => { delete c.certs[CERT.a].domains[5]; })],
   ['pesos que não somam 100', /\[ccdv-f\] pesos dos domínios somam/, (r) => editJson(r, 'data/certs.json', (c) => { c.certs[CERT.f].domains[1].weight = 40; })],
   ['CCDV-P com 7 domínios (a mensagem cita a certificação)', /\[ccdv-p\] esperava 8 domínios, achei 7/, (r) => editJson(r, 'data/certs.json', (c) => { delete c.certs[CERT.p].domains[8]; })],
   ['CCDV-P com pesos que não somam 100', /\[ccdv-p\] pesos dos domínios somam 90\.0/, (r) => editJson(r, 'data/certs.json', (c) => { c.certs[CERT.p].domains[1].weight = 7; })],
   ['data/certs.json ausente', /data\/certs\.json ilegível/, (r) => remove(r, 'data/certs.json')],
   ['data/certs.json sem certificações', /data\/certs\.json ilegível ou sem certificações/, (r) => write(r, 'data/certs.json', '{"certs":[]}')],
   ['certificação sem regra de id em ids.js', /certificação "ccdv-z" sem regra de id/, (r) => editJson(r, 'data/certs.json', (c) => { c.certs.push({ ...c.certs[CERT.p], id: 'ccdv-z', code: 'CCDV-Z' }); })],
-  ['certificação do ids.js ausente da configuração', /ids\.js conhece a certificação "ccdv-p"/, (r) => editJson(r, 'data/certs.json', (c) => { c.certs.pop(); })],
+  ['certificação do ids.js ausente da configuração', /ids\.js conhece a certificação "ccdv-p"/, (r) => editJson(r, 'data/certs.json', (c) => { c.certs.splice(CERT.p, 1); })],
   ['ids de certificação repetidos', /ids de certificação repetidos/, (r) => editJson(r, 'data/certs.json', (c) => { c.certs.push(c.certs[CERT.f]); })],
   ['manifesto da CCDV-P ausente', /\[ccdv-p\] manifesto ausente: data\/ccdv-p\/exams\.json/, (r) => remove(r, 'data/ccdv-p/exams.json')],
   ['manifesto sem lista de simulados', /"exams" deve ser uma lista/, (r) => write(r, 'data/ccdv-p/exams.json', '{"exams":"x"}')],
@@ -274,10 +279,10 @@ test('viés de tamanho: múltipla resposta com as corretas sempre mais longas é
 });
 
 // ---------- certificações: CCDV-P ----------
-test('validate-data: a CCDV-P com ZERO simulados (estado "em breve") passa e a mensagem lista as duas certificações', () => {
+test('validate-data: a CCDV-P com ZERO simulados (estado "em breve") passa e a mensagem lista todas as certificações', () => {
   const result = run('validate-data.mjs', makeRepo());
   ok(result);
-  assert.match(result.out, /2 certificação\(ões\) \(CCDV-F: 1 simulado\(s\); CCDV-P: 0 simulado\(s\)\)/);
+  assert.match(result.out, /4 certificação\(ões\) \(CCDV-F: 1 simulado\(s\); CCDV-P: 0 simulado\(s\); CCAR-F: 0 simulado\(s\); CCAR-P: 0 simulado\(s\)\)/);
 });
 
 test('validate-data: a CCDV-P sem a pasta de simulados (nunca criada) também passa', () => {

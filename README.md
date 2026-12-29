@@ -1,8 +1,8 @@
 <div align="center">
 
-# Simulador Claude Certified Developer
+# Simulador Claude Certified
 
-**Simulados para o Claude Certified Developer – Foundations (CCDV-F) e Professional (CCDV-P)**, em português e inglês.<br>
+**Simulados para o Claude Certified Developer – Foundations (CCDV-F) e Professional (CCDV-P), e para o Claude Certified Architect – Foundations (CCAR-F) e Professional (CCAR-P, ainda sem simulados)**, em português e inglês.<br>
 HTML, CSS e JavaScript puros. Sem frameworks, sem bundler, sem servidor.
 
 [![CI](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/ci.yml)
@@ -45,7 +45,7 @@ HTML, CSS e JavaScript puros. Sem frameworks, sem bundler, sem servidor.
 
 ## Recursos
 
-- **Duas certificações, isoladas entre si:** ao abrir o site você escolhe a prova (CCDV-F ou CCDV-P). Simulados, treino de erros, estatísticas, histórico e exportação nunca se misturam, e o botão **Trocar de prova** está em todas as telas.
+- **Quatro certificações, isoladas entre si:** ao abrir o site você escolhe a prova (CCDV-F, CCDV-P, CCAR-F ou CCAR-P). Simulados, treino de erros, estatísticas, histórico e exportação nunca se misturam, e o botão **Trocar de prova** está em todas as telas.
 - **Simulados no formato de cada exame:** 70 itens no CCDV-F (guia v1.1) e no CCDV-P (60 pontuados e 10 não pontuados, como no exame real).  Tudo em **português e inglês**. A troca de idioma funciona a qualquer momento, até no meio da prova, sem perder as respostas.
 - **Modo prova:** cronômetro de 120 minutos e correção só no final.
 - **Modo estudo:** sem limite de tempo; verifique cada resposta e leia a explicação, com o link da fonte, na hora.
@@ -108,18 +108,48 @@ Segue o **Exam Guide CCDV-P v1.0** (novembro de 2026): **70 itens, dos quais 60 
 | D7 · Runtime Guardrails and Production Security | 11% | 8 |
 | D8 · Agent Fleet Operations for Software Delivery | 10% | 7 |
 
-**Estado atual:** o CCDV-P está publicado **sem simulados ainda** (aparece com o selo "em breve", com blueprint, skills e formato da prova). A geração das questões é uma etapa separada; o contrato de dados que ela precisa cumprir está em [`docs/ccdv-p-data-contract.md`](docs/ccdv-p-data-contract.md).
+**Estado atual:** o CCDV-P tem **6 simulados** (`P-DIA1-SIM1` a `P-DIA6-SIM1`, 420 questões). A geração das questões é uma etapa separada; o contrato de dados que ela precisa cumprir está em [`docs/ccdv-p-data-contract.md`](docs/ccdv-p-data-contract.md).
 
 **Itens não pontuados:** no dado, o gerador marca esses itens com `"scored": false`. Eles aparecem na prova como qualquer outra questão (o candidato não os distingue), são corrigidos e listados na revisão, mas **não entram na nota, no percentual nem nas estatísticas por domínio**. Sem o campo, toda questão vale nota (é o caso do CCDV-F).
+
+### CCAR-F (Architect)
+
+Segue o **Exam Guide CCAR-F v1.2** (dezembro de 2026): **60 itens** de múltipla escolha com uma resposta, baseados em cenários (4 sorteados de 6), **120 minutos**, nota de corte **720** (100 a 1.000). O guia não separa itens não pontuados.
+
+| Domínio | Peso | Itens por simulado |
+| --- | ---: | ---: |
+| D1 · Agentic Architecture & Orchestration | 27% | 16 |
+| D2 · Tool Design & MCP Integration | 18% | 11 |
+| D3 · Claude Code Configuration & Workflows | 20% | 12 |
+| D4 · Prompt Engineering & Structured Output | 20% | 12 |
+| D5 · Context Management & Reliability | 15% | 9 |
+
+**Estado atual:** **1 simulado** (`A-DIA1-SIM1`, 60 questões), com cerca de 15 questões em cada um de 4 cenários.
+
+### CCAR-P (Architect Professional)
+
+Segue o **Exam Guide CCAR-P v1.1** (7 de dezembro de 2026): **70 itens, dos quais 60 pontuados e 10 não pontuados**, baseados em cenários (cada item diz quantas respostas selecionar), **120 minutos**, nota de corte **720** (100 a 1.000).
+
+| Domínio | Peso | Itens por simulado |
+| --- | ---: | ---: |
+| D1 · Solution Design and Architecture | 18% | 12 |
+| D2 · Claude Models, Prompting, and Context Engineering | 13% | 9 |
+| D3 · Integration | 21% | 15 |
+| D4 · Evaluation, Testing, and Optimization | 17% | 12 |
+| D5 · Governance, Safety, and Risk Management | 16% | 11 |
+| D6 · Stakeholder Communication and Lifecycle Management | 7% | 5 |
+| D7 · Developer Productivity and Operational Enablement | 8% | 6 |
+
+**Estado atual:** aparece no menu como "em breve", ainda **sem simulados**.
 
 ## Várias certificações
 
 - **Menu de entrada:** na primeira visita o site mostra um cartão por certificação (nome, código, itens, duração, corte, simulados disponíveis e um resumo do seu histórico). Depois, ele abre direto na última prova escolhida; quem já tinha histórico só do CCDV-F cai direto nele, nunca preso no menu. **Trocar de prova** (cabeçalho, em todas as telas) volta ao menu.
-- **Rotas:** `#/` (menu), `#/ccdv-f/`, `#/ccdv-p/`, `#/<prova>/exam/<id>`, `#/<prova>/result/<id>`, `#/<prova>/train`, `#/<prova>/stats`. Os links antigos (`#/exam/DIA1-SIM1`, `#/result/...`, `#/train`, `#/stats`) continuam valendo e resolvem para o CCDV-F (ou para a certificação do id).
-- **Ids:** `DIA{n}-SIM{m}` (CCDV-F, formato original) e `P-DIA{n}-SIM{m}` (CCDV-P). Ficam globalmente únicos, então o armazenamento e os arquivos exportados não precisam de namespace extra. A regra de formato vive em um só módulo (`assets/js/ids.js`).
+- **Rotas:** `#/` (menu), `#/ccdv-f/`, `#/ccdv-p/`, `#/ccar-f/`, `#/ccar-p/`, `#/<prova>/exam/<id>`, `#/<prova>/result/<id>`, `#/<prova>/train`, `#/<prova>/stats`. Os links antigos (`#/exam/DIA1-SIM1`, `#/result/...`, `#/train`, `#/stats`) continuam valendo e resolvem para o CCDV-F (ou para a certificação do id).
+- **Ids:** `DIA{n}-SIM{m}` (CCDV-F, formato original) `P-DIA{n}-SIM{m}` (CCDV-P) `A-DIA{n}-SIM{m}` (CCAR-F) e `AP-DIA{n}-SIM{m}` (CCAR-P). Ficam globalmente únicos, então o armazenamento e os arquivos exportados não precisam de namespace extra. A regra de formato vive em um só módulo (`assets/js/ids.js`).
 - **Dados já salvos:** nada é migrado nem reescrito. A certificação de cada tentativa é **derivada do id** (de um treino, das questões que ele referencia); o histórico antigo vale como CCDV-F.
 - **Configuração:** `data/certs.json` define, por certificação, itens, itens pontuados, duração, corte, referência de percentual, domínios (nome PT/EN e peso), skills e onde ficam o manifesto e os simulados. Adicionar simulados não exige mudar código.
-- **Título e PWA:** o nome é genérico ("Simulador Claude Certified Developer"), pois uma única instalação atende as duas provas; o título da aba passa a mostrar o código da prova aberta.
+- **Título e PWA:** o nome é genérico ("Simulador Claude Certified"), pois uma única instalação atende as quatro provas; o título da aba passa a mostrar o código da prova aberta.
 
 ## Como as questões foram feitas
 
@@ -152,7 +182,7 @@ npm test
 Executa duas verificações (só precisa do Node 20 ou superior):
 
 - **`check:js`:** sintaxe de todos os módulos JavaScript.
-- **`validate`:** valida **cada certificação** com as regras de `data/certs.json` (8 domínios e pesos somando 100; nº de itens e de itens pontuados por simulado; distribuição por domínio; skills válidas; ids no formato da certificação); estrutura de cada questão; quantidade de respostas coerente; 4 opções nas de resposta única e 5 nas de múltipla resposta; PT e EN com o mesmo número de opções; enunciados duplicados dentro de cada certificação; viés de tamanho das alternativas; fontes válidas; PDFs existentes; e referências do `index.html`. Uma certificação pode ter zero simulados.
+- **`validate`:** valida **cada certificação** com as regras de `data/certs.json` (nº de domínios da certificação e pesos somando 100; nº de itens e de itens pontuados por simulado; distribuição por domínio; skills válidas; ids no formato da certificação); estrutura de cada questão; quantidade de respostas coerente; 4 opções nas de resposta única e 5 nas de múltipla resposta; PT e EN com o mesmo número de opções; enunciados duplicados dentro de cada certificação; viés de tamanho das alternativas; fontes válidas; PDFs existentes; e referências do `index.html`. Uma certificação pode ter zero simulados.
 
 ## CI/CD
 
@@ -190,7 +220,7 @@ assets/icons/            ícones do PWA (PNG) e o logo em SVG
 data/certs.json          configuração das certificações (itens, duração, corte, domínios, pesos, skills)
 data/exams.json          manifesto de simulados do CCDV-F (simulados)
 data/exams/DIA1-SIM1.json    questões de cada simulado do CCDV-F (PT + EN, respostas, explicações)
-data/ccdv-p/exams.json   manifesto do CCDV-P (hoje sem simulados)
+data/ccdv-p/exams.json   manifesto de simulados do CCDV-P
 data/ccdv-p/exams/       simulados do CCDV-P (P-DIA1-SIM1.json, ...)
 scripts/                 validate-data, check-js, build, verify-build (CI e deploy);
                          generate-icons.py (gera os PNGs de assets/icons/, requer Pillow)
@@ -216,11 +246,13 @@ O site lê o manifesto e passa a exibir o novo simulado sem nenhuma mudança de 
 
 | Situação | Item |
 | :---: | --- |
-| ✅ | Simulados do Dia 1 (Simulado 1, 2 e 3, 159 questões) em PT e EN |
+| ✅ | 6 simulados do CCDV-F (Dias 1 a 6, 420 questões) em PT e EN |
 | ✅ | Site estático com modo prova, modo estudo, histórico |
 | ✅ | CI e deploy em workflows separados |
 | ✅ | Menu com duas certificações (CCDV-F e CCDV-P), dados e histórico isolados por prova |
-| 🔜 | Simulados do CCDV-P (hoje publicado sem questões) |
+| 🔜 | Simulados do CCAR-P (hoje publicado sem questões) |
+| ✅ | 1 simulado do CCAR-F (60 questões) em PT e EN |
+| ✅ | 6 simulados do CCDV-P (Dias 1 a 6, 420 questões) em PT e EN |
 | 🔜 | Plano de 14 dias, com até 3 simulados por dia, aumentando a dificuldade |
 | 🔜 | Ajustar os próximos simulados aos domínios em que o desempenho foi pior |
 

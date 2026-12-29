@@ -1,4 +1,4 @@
-import { h, clear, formatTime } from './dom.js';
+import { h, mount, clear, formatTime } from './dom.js';
 import { t, getLang } from './i18n.js';
 import { store } from './store.js';
 import { rich } from './rich.js';
@@ -153,7 +153,8 @@ export function renderExam(root, cert, exam, requestedMode, go) {
       }),
     );
 
-    card.append(
+    mount(
+      card, // translationBlock devolve null em português; o append nativo escreveria "null"
       translationBlock(q, {
         reveal: checked,
         open: openTranslations.has(q.num),

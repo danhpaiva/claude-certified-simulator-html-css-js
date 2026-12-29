@@ -5,6 +5,8 @@
 // (armazenamento, tentativas e arquivos exportados são indexados só pelo id do simulado).
 //   CCDV-F: DIA{n}-SIM{m}       (formato original; todo o histórico existente continua válido)
 //   CCDV-P: P-DIA{n}-SIM{m}
+//   CCAR-F: A-DIA{n}-SIM{m}
+//   CCAR-P: AP-DIA{n}-SIM{m}
 // Para incluir uma nova certificação: uma linha em CERT_ID_RULES e uma entrada em data/certs.json.
 
 export const DEFAULT_CERT = 'ccdv-f';
@@ -12,6 +14,8 @@ export const DEFAULT_CERT = 'ccdv-f';
 export const CERT_ID_RULES = [
   { cert: 'ccdv-f', pattern: /^DIA\d{1,3}-SIM\d{1,3}$/ },
   { cert: 'ccdv-p', pattern: /^P-DIA\d{1,3}-SIM\d{1,3}$/ },
+  { cert: 'ccar-f', pattern: /^A-DIA\d{1,3}-SIM\d{1,3}$/ },
+  { cert: 'ccar-p', pattern: /^AP-DIA\d{1,3}-SIM\d{1,3}$/ },
 ];
 
 export const TRAIN_ID_PATTERN = /^TRAIN-[a-z0-9]+$/;
