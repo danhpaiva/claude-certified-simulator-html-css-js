@@ -163,7 +163,7 @@ export function renderHome(root, cert, manifest, { go, rerender }) {
       'ul',
       { class: 'format-list' },
       h('li', {}, scoredLine),
-      h('li', {}, t('formatTypes')),
+      h('li', {}, t(cert.singleResponseOnly ? 'formatTypesSingle' : 'formatTypes')),
       h('li', {}, t('formatTime', { minutes: cert.minutes })),
       h('li', {}, t('formatPass', { score: cert.passScaled, min: cert.scaleMin, max: cert.scaleMax })),
     ),

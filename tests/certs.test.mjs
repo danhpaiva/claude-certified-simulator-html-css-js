@@ -123,6 +123,22 @@ test('certConfigProblems: aponta cada defeito, com a certificação na mensagem'
   assert.deepEqual(certConfigProblems(null), ['certificação sem id']);
 });
 
+test('CCAR-F (guia v1.2): 60 itens de resposta única, todos pontuados, 120 min, corte 720, 5 domínios com os pesos do guia', () => {
+  const a = byId['ccar-f'];
+  assert.deepEqual([a.code, a.items, a.scoredItems, a.minutes, a.passScaled], ['CCAR-F', 60, 60, 120, 720]);
+  assert.equal(a.singleResponseOnly, true);
+  assert.deepEqual(Object.values(a.domains).map((d) => d.weight), [27, 18, 20, 20, 15]);
+  assert.deepEqual(a.itemsPerDomain, { 1: 16, 2: 11, 3: 12, 4: 12, 5: 9 });
+  assert.equal(certOfExamId('A-DIA1-SIM1'), 'ccar-f');
+});
+
+test('CCAR-P (guia v1.1): 70 itens (60 pontuados + 10 não pontuados), 120 min, corte 720, 7 domínios com os pesos do guia', () => {
+  const a = byId['ccar-p'];
+  assert.deepEqual([a.code, a.items, a.scoredItems, a.minutes, a.passScaled], ['CCAR-P', 70, 60, 120, 720]);
+  assert.deepEqual(Object.values(a.domains).map((d) => d.weight), [18, 13, 21, 17, 16, 7, 8]);
+  assert.equal(certOfExamId('AP-DIA1-SIM1'), 'ccar-p');
+});
+
 // ---------- derivação da certificação ----------
 const getTrainDef = (map) => (id) => map[id] ?? null;
 

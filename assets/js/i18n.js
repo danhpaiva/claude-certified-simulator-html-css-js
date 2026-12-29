@@ -1,6 +1,6 @@
 const STRINGS = {
   pt: {
-    appTitle: 'Simulador Claude Certified Developer',
+    appTitle: 'Simulador Claude Certified',
     tagline: 'Simulados para o {name}',
     disclaimer:
       'Material de estudo não oficial, com questões originais. Não reproduz itens reais do exame (confidenciais) e não é afiliado à Anthropic.',
@@ -26,6 +26,7 @@ const STRINGS = {
     formatTime: '{minutes} minutos',
     formatPass: 'Nota de corte {score} numa escala de {min} a {max}',
     formatTypes: 'Múltipla escolha e múltipla resposta (cada item diz quantas respostas selecionar)',
+    formatTypesSingle: 'Múltipla escolha baseada em cenários (uma resposta correta por item)',
     guideNote: 'O guia oficial do exame fica no Anthropic Partner Academy.',
     guideLink: 'Abrir o guia oficial',
     blueprintSkills: 'Skills avaliadas',
@@ -202,7 +203,7 @@ const STRINGS = {
     dialogNoticeTitle: 'Aviso',
   },
   en: {
-    appTitle: 'Claude Certified Developer Simulator',
+    appTitle: 'Claude Certified Simulator',
     tagline: 'Practice exams for the {name}',
     disclaimer:
       'Unofficial study material with original questions. It does not reproduce real exam items (confidential) and is not affiliated with Anthropic.',
@@ -228,6 +229,7 @@ const STRINGS = {
     formatTime: '{minutes} minutes',
     formatPass: 'Cut score {score} on a {min}–{max} scale',
     formatTypes: 'Multiple-choice and multiple-response (each item says how many answers to select)',
+    formatTypesSingle: 'Scenario-based multiple-choice (one correct answer per item)',
     guideNote: 'The official exam guide is on the Anthropic Partner Academy.',
     guideLink: 'Open the official guide',
     blueprintSkills: 'Skills measured',

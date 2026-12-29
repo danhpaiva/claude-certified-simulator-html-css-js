@@ -1,8 +1,8 @@
 <div align="center">
 
-# Claude Certified Developer Simulator
+# Claude Certified Simulator
 
-**Practice exams for the Claude Certified Developer – Foundations (CCDV-F) and Professional (CCDV-P)**, in English and Portuguese.<br>
+**Practice exams for the Claude Certified Developer – Foundations (CCDV-F) and Professional (CCDV-P), and for the Claude Certified Architect – Foundations (CCAR-F) and Professional (CCAR-P, no exams yet)**, in English and Portuguese.<br>
 Plain HTML, CSS and JavaScript. No frameworks, no bundler, no server.
 
 [![CI](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/ci.yml)
@@ -45,7 +45,7 @@ Plain HTML, CSS and JavaScript. No frameworks, no bundler, no server.
 
 ## Features
 
-- **Two certifications, kept separate:** when you open the site you pick the exam (CCDV-F or CCDV-P). Practice exams, mistake training, statistics, history and export never mix, and a **Switch exam** button is on every screen.
+- **Four certifications, kept separate:** when you open the site you pick the exam (CCDV-F, CCDV-P, CCAR-F or CCAR-P). Practice exams, mistake training, statistics, history and export never mix, and a **Switch exam** button is on every screen.
 - **Practice exams in each exam's format:** 70 items for CCDV-F (guide v1.1) and for CCDV-P (60 scored and 10 unscored, like the real exam). All in **English and Portuguese**. Switch language at any time, even mid-exam, without losing your answers.
 - **Exam mode:** 120-minute timer and grading only at the end.
 - **Study mode:** no time limit; check each answer and read the explanation, with the source link, right away.
@@ -108,18 +108,48 @@ It follows the **CCDV-P Exam Guide v1.0** (November 2026): **70 items, of which 
 | D7 · Runtime Guardrails and Production Security | 11% | 8 |
 | D8 · Agent Fleet Operations for Software Delivery | 10% | 7 |
 
-**Current state:** CCDV-P is published **with no practice exams yet** (it shows a "coming soon" badge with the blueprint, skills and exam format). Generating the questions is a separate step; the data contract it must meet is in [`docs/ccdv-p-data-contract.md`](docs/ccdv-p-data-contract.md) (Portuguese).
+**Current state:** CCDV-P has **6 practice exams** (`P-DIA1-SIM1` to `P-DIA6-SIM1`, 420 questions). Generating the questions is a separate step; the data contract it must meet is in [`docs/ccdv-p-data-contract.md`](docs/ccdv-p-data-contract.md) (Portuguese).
 
 **Unscored items:** in the data, the generator flags them with `"scored": false`. They show up in the exam like any other question (the candidate cannot tell them apart), are graded and listed in the review, but **do not count toward the score, the percentage or the per-domain statistics**. Without the field every question counts (this is the CCDV-F case).
+
+### CCAR-F (Architect)
+
+It follows the **CCAR-F Exam Guide v1.2** (December 2026): **60 items**, scenario-based multiple-choice with one answer (4 scenarios drawn from 6), **120 minutes**, cut score **720** (100 to 1,000). The guide does not separate unscored items.
+
+| Domain | Weight | Items per exam |
+| --- | ---: | ---: |
+| D1 · Agentic Architecture & Orchestration | 27% | 16 |
+| D2 · Tool Design & MCP Integration | 18% | 11 |
+| D3 · Claude Code Configuration & Workflows | 20% | 12 |
+| D4 · Prompt Engineering & Structured Output | 20% | 12 |
+| D5 · Context Management & Reliability | 15% | 9 |
+
+**Current state:** **1 practice exam** (`A-DIA1-SIM1`, 60 questions), with about 15 questions in each of 4 scenarios.
+
+### CCAR-P (Architect Professional)
+
+It follows the **CCAR-P Exam Guide v1.1** (December 7, 2026): **70 items, of which 60 are scored and 10 unscored**, scenario-based (each item says how many answers to select), **120 minutes**, cut score **720** (100 to 1,000).
+
+| Domain | Weight | Items per exam |
+| --- | ---: | ---: |
+| D1 · Solution Design and Architecture | 18% | 12 |
+| D2 · Claude Models, Prompting, and Context Engineering | 13% | 9 |
+| D3 · Integration | 21% | 15 |
+| D4 · Evaluation, Testing, and Optimization | 17% | 12 |
+| D5 · Governance, Safety, and Risk Management | 16% | 11 |
+| D6 · Stakeholder Communication and Lifecycle Management | 7% | 5 |
+| D7 · Developer Productivity and Operational Enablement | 8% | 6 |
+
+**Current state:** it shows in the menu as "coming soon", with **no practice exams yet**.
 
 ## Multiple certifications
 
 - **Entry menu:** on the first visit the site shows one card per certification (name, code, items, duration, cut score, available practice exams and a summary of your history). Afterwards it opens straight on the last exam you chose; anyone who already had CCDV-F-only history lands there directly and is never stuck in the menu. **Switch exam** (header, on every screen) goes back to the menu.
-- **Routes:** `#/` (menu), `#/ccdv-f/`, `#/ccdv-p/`, `#/<exam>/exam/<id>`, `#/<exam>/result/<id>`, `#/<exam>/train`, `#/<exam>/stats`. Old links (`#/exam/DIA1-SIM1`, `#/result/...`, `#/train`, `#/stats`) keep working and resolve to CCDV-F (or to the id's certification).
-- **Ids:** `DIA{n}-SIM{m}` (CCDV-F, original format) and `P-DIA{n}-SIM{m}` (CCDV-P). They are globally unique, so storage and exported files need no extra namespace. The format rule lives in one module (`assets/js/ids.js`).
+- **Routes:** `#/` (menu), `#/ccdv-f/`, `#/ccdv-p/`, `#/ccar-f/`, `#/ccar-p/`, `#/<exam>/exam/<id>`, `#/<exam>/result/<id>`, `#/<exam>/train`, `#/<exam>/stats`. Old links (`#/exam/DIA1-SIM1`, `#/result/...`, `#/train`, `#/stats`) keep working and resolve to CCDV-F (or to the id's certification).
+- **Ids:** `DIA{n}-SIM{m}` (CCDV-F, original format) `P-DIA{n}-SIM{m}` (CCDV-P) `A-DIA{n}-SIM{m}` (CCAR-F) and `AP-DIA{n}-SIM{m}` (CCAR-P). They are globally unique, so storage and exported files need no extra namespace. The format rule lives in one module (`assets/js/ids.js`).
 - **Saved data:** nothing is migrated or rewritten. Each attempt's certification is **derived from the id** (for a training session, from the questions it references); old history counts as CCDV-F.
 - **Configuration:** `data/certs.json` defines, per certification, items, scored items, duration, cut score, percentage reference, domains (PT/EN name and weight), skills and where the manifest and exams live. Adding exams needs no code change.
-- **Title and PWA:** the name is generic ("Claude Certified Developer Simulator"), since one install serves both exams; the tab title shows the code of the open exam.
+- **Title and PWA:** the name is generic ("Claude Certified Simulator"), since one install serves all four exams; the tab title shows the code of the open exam.
 
 ## How the questions were made
 
@@ -152,7 +182,7 @@ npm test
 It runs two checks (Node 20 or newer is the only requirement):
 
 - **`check:js`:** syntax of every JavaScript module.
-- **`validate`:** checks **each certification** against the rules in `data/certs.json` (8 domains with weights summing to 100; number of items and of scored items per exam; per-domain distribution; valid skills; ids in the certification's format); structure of each question; consistent number of answers; 4 options on single-response items and 5 on multiple-response; PT and EN with the same number of options; duplicate stems within each certification; answer-length bias; valid sources; existing PDFs; and `index.html` references. A certification may have zero exams.
+- **`validate`:** checks **each certification** against the rules in `data/certs.json` (the certification's number of domains, with weights summing to 100; number of items and of scored items per exam; per-domain distribution; valid skills; ids in the certification's format); structure of each question; consistent number of answers; 4 options on single-response items and 5 on multiple-response; PT and EN with the same number of options; duplicate stems within each certification; answer-length bias; valid sources; existing PDFs; and `index.html` references. A certification may have zero exams.
 
 ## CI/CD
 
@@ -190,7 +220,7 @@ assets/icons/            PWA icons (PNG) and the SVG logo
 data/certs.json          certification configuration (items, duration, cut score, domains, weights, skills)
 data/exams.json          CCDV-F exam manifest (exams)
 data/exams/DIA1-SIM1.json    questions of each CCDV-F exam (PT + EN, answers, explanations)
-data/ccdv-p/exams.json   CCDV-P manifest (no exams yet)
+data/ccdv-p/exams.json   CCDV-P exam manifest
 data/ccdv-p/exams/       CCDV-P exams (P-DIA1-SIM1.json, ...)
 scripts/                 validate-data, check-js, build, verify-build (CI and deploy);
                          generate-icons.py (builds the PNGs in assets/icons/, needs Pillow)
@@ -216,11 +246,13 @@ The site reads the manifest and shows the new exam with no code changes.
 
 | Status | Item |
 | :---: | --- |
-| ✅ | Day 1 practice exams (Exam 1, 2 and 3, 159 questions) in PT and EN |
+| ✅ | 6 CCDV-F practice exams (Days 1 to 6, 420 questions) in PT and EN |
 | ✅ | Static site with exam mode, study mode, history |
 | ✅ | CI and deploy in separate workflows |
 | ✅ | Menu with two certifications (CCDV-F and CCDV-P), data and history kept separate per exam |
-| 🔜 | CCDV-P practice exams (currently published with no questions) |
+| 🔜 | CCAR-P practice exams (currently published with no questions) |
+| ✅ | 1 CCAR-F practice exam (60 questions) in PT and EN |
+| ✅ | 6 CCDV-P practice exams (Days 1 to 6, 420 questions) in PT and EN |
 | 🔜 | 14-day plan, up to 3 practice exams per day, with rising difficulty |
 | 🔜 | Tune upcoming exams to the domains where performance was weakest |
 

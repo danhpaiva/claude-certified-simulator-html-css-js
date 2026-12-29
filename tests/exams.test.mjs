@@ -178,7 +178,7 @@ test('loadCerts: baixa data/certs.json uma vez (mesmo com chamadas simultâneas)
   await loadCerts();
   assert.equal(a, b);
   assert.equal(certCalls, 1);
-  assert.deepEqual(a.map((c) => c.id), ['ccdv-f', 'ccdv-p']);
+  assert.deepEqual(a.map((c) => c.id), ['ccdv-f', 'ccdv-p', 'ccar-f', 'ccar-p']);
 });
 
 test('loadCerts: falha não fica em cache; configuração sem certificação válida é erro de carga (não "não encontrado")', async () => {
@@ -187,7 +187,7 @@ test('loadCerts: falha não fica em cache; configuração sem certificação vá
   routes['data/certs.json'] = { body: { certs: [{ id: 'x' }] } }; // inválida: é descartada, sobra nada
   await assert.rejects(loadCerts(), (e) => e.notFound !== true);
   routes['data/certs.json'] = { body: CERTS_FILE };
-  assert.equal((await loadCerts()).length, 2);
+  assert.equal((await loadCerts()).length, 4);
   assert.equal(certCalls, 3);
 });
 
