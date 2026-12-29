@@ -5,9 +5,9 @@
 **Simulados para o Claude Certified Developer – Foundations (CCDV-F) e Professional (CCDV-P), e para o Claude Certified Architect – Foundations (CCAR-F) e Professional (CCAR-P, ainda sem simulados)**, em português e inglês.<br>
 HTML, CSS e JavaScript puros. Sem frameworks, sem bundler, sem servidor.
 
-[![CI](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/ci.yml)
-[![Deploy](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/deploy.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/deploy.yml)
-[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-c2410c?logo=github&logoColor=white)](https://danhpaiva.github.io/claude-certified-developer-simulator-html-css-js/)
+[![CI](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/ci.yml)
+[![Deploy](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/deploy.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/deploy.yml)
+[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-c2410c?logo=github&logoColor=white)](https://danhpaiva.github.io/claude-certified-simulator-html-css-js/)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-2ea44f)](LICENSE)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
@@ -16,11 +16,11 @@ HTML, CSS e JavaScript puros. Sem frameworks, sem bundler, sem servidor.
 ![Dependências](https://img.shields.io/badge/depend%C3%AAncias%20de%20runtime-0-brightgreen)
 ![Idiomas](https://img.shields.io/badge/idiomas-PT%20%7C%20EN-blue)
 
-[**Abrir o simulador →**](https://danhpaiva.github.io/claude-certified-developer-simulator-html-css-js/)
+[**Abrir o simulador →**](https://danhpaiva.github.io/claude-certified-simulator-html-css-js/)
 
 [Português](README.md) · [English](README.en.md)
 
-<img src="docs/screenshots/home-light.png" alt="Tela inicial do simulador, com os simulados e o histórico" width="860">
+<img src="docs/screenshots/home-light-v2.png" alt="Tela inicial do simulador, com os simulados e o histórico" width="860">
 
 </div>
 
@@ -61,13 +61,13 @@ HTML, CSS e JavaScript puros. Sem frameworks, sem bundler, sem servidor.
 
 | Modo estudo: verificação e explicação | Resultado por domínio e revisão |
 | :---: | :---: |
-| <img src="docs/screenshots/exam-study-dark.png" alt="Questão com código no modo estudo, resposta correta destacada e explicação com fonte" width="440"> | <img src="docs/screenshots/result-dark.png" alt="Resultado de um simulado com percentual, referência de aprovação e acertos por domínio" width="440"> |
+| <img src="docs/screenshots/exam-study-dark-v2.png" alt="Questão com código no modo estudo, resposta correta destacada e explicação com fonte" width="440"> | <img src="docs/screenshots/result-dark-v2.png" alt="Resultado de um simulado com percentual, referência de aprovação e acertos por domínio" width="440"> |
 
 <div align="center">
 
 **No celular**
 
-<img src="docs/screenshots/exam-mobile-dark.jpg" alt="Prova no celular, com cronômetro, progresso e questão de múltipla resposta" width="300">
+<img src="docs/screenshots/exam-mobile-dark-v2.jpg" alt="Prova no celular, com cronômetro, progresso e questão de múltipla resposta" width="300">
 
 </div>
 

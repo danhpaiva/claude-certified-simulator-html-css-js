@@ -5,9 +5,9 @@
 **Practice exams for the Claude Certified Developer – Foundations (CCDV-F) and Professional (CCDV-P), and for the Claude Certified Architect – Foundations (CCAR-F) and Professional (CCAR-P, no exams yet)**, in English and Portuguese.<br>
 Plain HTML, CSS and JavaScript. No frameworks, no bundler, no server.
 
-[![CI](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/ci.yml)
-[![Deploy](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/deploy.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-developer-simulator-html-css-js/actions/workflows/deploy.yml)
-[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-c2410c?logo=github&logoColor=white)](https://danhpaiva.github.io/claude-certified-developer-simulator-html-css-js/)
+[![CI](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/ci.yml)
+[![Deploy](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/deploy.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/deploy.yml)
+[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-c2410c?logo=github&logoColor=white)](https://danhpaiva.github.io/claude-certified-simulator-html-css-js/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
@@ -16,11 +16,11 @@ Plain HTML, CSS and JavaScript. No frameworks, no bundler, no server.
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 ![Languages](https://img.shields.io/badge/languages-PT%20%7C%20EN-blue)
 
-[**Open the simulator →**](https://danhpaiva.github.io/claude-certified-developer-simulator-html-css-js/)
+[**Open the simulator →**](https://danhpaiva.github.io/claude-certified-simulator-html-css-js/)
 
 [Português](README.md) · [English](README.en.md)
 
-<img src="docs/screenshots/home-light.png" alt="Simulator home screen with the practice exams and history" width="860">
+<img src="docs/screenshots/home-light-v2.png" alt="Simulator home screen with the practice exams and history" width="860">
 
 </div>
 
@@ -61,13 +61,13 @@ Plain HTML, CSS and JavaScript. No frameworks, no bundler, no server.
 
 | Study mode: check and explanation | Result by domain and review |
 | :---: | :---: |
-| <img src="docs/screenshots/exam-study-dark.png" alt="Question with code in study mode, correct option highlighted and explanation with source" width="440"> | <img src="docs/screenshots/result-dark.png" alt="Exam result with percentage, pass reference and score by domain" width="440"> |
+| <img src="docs/screenshots/exam-study-dark-v2.png" alt="Question with code in study mode, correct option highlighted and explanation with source" width="440"> | <img src="docs/screenshots/result-dark-v2.png" alt="Exam result with percentage, pass reference and score by domain" width="440"> |
 
 <div align="center">
 
 **On mobile**
 
-<img src="docs/screenshots/exam-mobile-dark.jpg" alt="Exam on a phone, with timer, progress and a multiple-response question" width="300">
+<img src="docs/screenshots/exam-mobile-dark-v2.jpg" alt="Exam on a phone, with timer, progress and a multiple-response question" width="300">
 
 </div>
 
