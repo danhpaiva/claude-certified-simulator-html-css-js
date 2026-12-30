@@ -124,7 +124,7 @@ Segue o **Exam Guide CCAR-F v1.2** (dezembro de 2026): **60 itens** de múltipla
 | D4 · Prompt Engineering & Structured Output | 20% | 12 |
 | D5 · Context Management & Reliability | 15% | 9 |
 
-**Estado atual:** **1 simulado** (`A-DIA1-SIM1`, 60 questões), com cerca de 15 questões em cada um de 4 cenários.
+**Estado atual:** **3 simulados** (`A-DIA1-SIM1` a `A-DIA3-SIM1`, 180 questões), cada um com cerca de 15 questões em cada um de 4 cenários. Juntos cobrem os 6 cenários do guia, cada um duas vezes.
 
 ### CCAR-P (Architect Professional)
 
@@ -251,7 +251,7 @@ O site lê o manifesto e passa a exibir o novo simulado sem nenhuma mudança de 
 | ✅ | CI e deploy em workflows separados |
 | ✅ | Menu com duas certificações (CCDV-F e CCDV-P), dados e histórico isolados por prova |
 | 🔜 | Simulados do CCAR-P (hoje publicado sem questões) |
-| ✅ | 1 simulado do CCAR-F (60 questões) em PT e EN |
+| ✅ | 3 simulados do CCAR-F (Dias 1 a 3, 180 questões) em PT e EN |
 | ✅ | 6 simulados do CCDV-P (Dias 1 a 6, 420 questões) em PT e EN |
 | 🔜 | Plano de 14 dias, com até 3 simulados por dia, aumentando a dificuldade |
 | 🔜 | Ajustar os próximos simulados aos domínios em que o desempenho foi pior |

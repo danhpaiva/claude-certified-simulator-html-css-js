@@ -124,7 +124,7 @@ It follows the **CCAR-F Exam Guide v1.2** (December 2026): **60 items**, scenari
 | D4 · Prompt Engineering & Structured Output | 20% | 12 |
 | D5 · Context Management & Reliability | 15% | 9 |
 
-**Current state:** **1 practice exam** (`A-DIA1-SIM1`, 60 questions), with about 15 questions in each of 4 scenarios.
+**Current state:** **3 practice exams** (`A-DIA1-SIM1` to `A-DIA3-SIM1`, 180 questions), each with about 15 questions in each of 4 scenarios. Together they cover all 6 scenarios in the guide, each one twice.
 
 ### CCAR-P (Architect Professional)
 
@@ -251,7 +251,7 @@ The site reads the manifest and shows the new exam with no code changes.
 | ✅ | CI and deploy in separate workflows |
 | ✅ | Menu with two certifications (CCDV-F and CCDV-P), data and history kept separate per exam |
 | 🔜 | CCAR-P practice exams (currently published with no questions) |
-| ✅ | 1 CCAR-F practice exam (60 questions) in PT and EN |
+| ✅ | 3 CCAR-F practice exams (Days 1 to 3, 180 questions) in PT and EN |
 | ✅ | 6 CCDV-P practice exams (Days 1 to 6, 420 questions) in PT and EN |
 | 🔜 | 14-day plan, up to 3 practice exams per day, with rising difficulty |
 | 🔜 | Tune upcoming exams to the domains where performance was weakest |
