@@ -35,7 +35,7 @@ export function renderHome(root, cert, manifest, { go, rerender }) {
         session
           ? h('button', { type: 'button', class: 'btn btn-primary', onclick: () => go(`${base}/exam/${exam.id}`) }, t('resume', { mode: session.mode === 'study' ? t('modeStudy') : t('modeExam') }))
           : [
-              h('button', { type: 'button', class: 'btn btn-primary', title: t('modeExamHint'), onclick: () => go(`${base}/exam/${exam.id}?mode=exam`) }, t('startExam')),
+              h('button', { type: 'button', class: 'btn btn-primary', title: t('modeExamHint', { minutes: exam.minutes }), onclick: () => go(`${base}/exam/${exam.id}?mode=exam`) }, t('startExam')),
               h('button', { type: 'button', class: 'btn', title: t('modeStudyHint'), onclick: () => go(`${base}/exam/${exam.id}?mode=study`) }, t('startStudy')),
             ],
         session
