@@ -2,7 +2,7 @@
 
 # Claude Certified Simulator
 
-**Practice exams for the Claude Certified Developer – Foundations (CCDV-F) and Professional (CCDV-P), and for the Claude Certified Architect – Foundations (CCAR-F) and Professional (CCAR-P, no exams yet)**, in English and Portuguese.<br>
+**Practice exams for the Claude Certified Developer – Foundations (CCDV-F) and Professional (CCDV-P), and for the Claude Certified Architect – Foundations (CCAR-F) and Professional (CCAR-P)**, in English and Portuguese.<br>
 Plain HTML, CSS and JavaScript. No frameworks, no bundler, no server.
 
 [![CI](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/ci.yml)
@@ -124,7 +124,7 @@ It follows the **CCAR-F Exam Guide v1.2** (December 2026): **60 items**, scenari
 | D4 · Prompt Engineering & Structured Output | 20% | 12 |
 | D5 · Context Management & Reliability | 15% | 9 |
 
-**Current state:** **3 practice exams** (`A-DIA1-SIM1` to `A-DIA3-SIM1`, 180 questions), each with about 15 questions in each of 4 scenarios. Together they cover all 6 scenarios in the guide, each one twice.
+**Current state:** **5 practice exams** (`A-DIA1-SIM1` to `A-DIA5-SIM1`, 300 questions), each with about 15 questions in each of 4 scenarios. Together they cover all 6 scenarios in the guide, each one at least twice.
 
 ### CCAR-P (Architect Professional)
 
@@ -140,7 +140,7 @@ It follows the **CCAR-P Exam Guide v1.1** (December 7, 2026): **70 items, of whi
 | D6 · Stakeholder Communication and Lifecycle Management | 7% | 5 |
 | D7 · Developer Productivity and Operational Enablement | 8% | 6 |
 
-**Current state:** it shows in the menu as "coming soon", with **no practice exams yet**.
+**Current state:** **4 practice exams** (`AP-DIA1-SIM1` to `AP-DIA4-SIM1`, 280 questions; each with 10 unscored and 20 multiple-response), in PT and EN.
 
 ## Multiple certifications
 
@@ -250,8 +250,8 @@ The site reads the manifest and shows the new exam with no code changes.
 | ✅ | Static site with exam mode, study mode, history |
 | ✅ | CI and deploy in separate workflows |
 | ✅ | Menu with two certifications (CCDV-F and CCDV-P), data and history kept separate per exam |
-| 🔜 | CCAR-P practice exams (currently published with no questions) |
-| ✅ | 3 CCAR-F practice exams (Days 1 to 3, 180 questions) in PT and EN |
+| ✅ | 4 CCAR-P practice exams (Days 1 to 4, 280 questions) in PT and EN |
+| ✅ | 5 CCAR-F practice exams (Days 1 to 5, 300 questions) in PT and EN |
 | ✅ | 6 CCDV-P practice exams (Days 1 to 6, 420 questions) in PT and EN |
 | 🔜 | 14-day plan, up to 3 practice exams per day, with rising difficulty |
 | 🔜 | Tune upcoming exams to the domains where performance was weakest |

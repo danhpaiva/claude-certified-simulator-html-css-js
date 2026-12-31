@@ -2,7 +2,7 @@
 
 # Simulador Claude Certified
 
-**Simulados para o Claude Certified Developer – Foundations (CCDV-F) e Professional (CCDV-P), e para o Claude Certified Architect – Foundations (CCAR-F) e Professional (CCAR-P, ainda sem simulados)**, em português e inglês.<br>
+**Simulados para o Claude Certified Developer – Foundations (CCDV-F) e Professional (CCDV-P), e para o Claude Certified Architect – Foundations (CCAR-F) e Professional (CCAR-P)**, em português e inglês.<br>
 HTML, CSS e JavaScript puros. Sem frameworks, sem bundler, sem servidor.
 
 [![CI](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/danhpaiva/claude-certified-simulator-html-css-js/actions/workflows/ci.yml)
@@ -124,7 +124,7 @@ Segue o **Exam Guide CCAR-F v1.2** (dezembro de 2026): **60 itens** de múltipla
 | D4 · Prompt Engineering & Structured Output | 20% | 12 |
 | D5 · Context Management & Reliability | 15% | 9 |
 
-**Estado atual:** **3 simulados** (`A-DIA1-SIM1` a `A-DIA3-SIM1`, 180 questões), cada um com cerca de 15 questões em cada um de 4 cenários. Juntos cobrem os 6 cenários do guia, cada um duas vezes.
+**Estado atual:** **5 simulados** (`A-DIA1-SIM1` a `A-DIA5-SIM1`, 300 questões), cada um com cerca de 15 questões em cada um de 4 cenários. Juntos cobrem os 6 cenários do guia, cada um pelo menos duas vezes.
 
 ### CCAR-P (Architect Professional)
 
@@ -140,7 +140,7 @@ Segue o **Exam Guide CCAR-P v1.1** (7 de dezembro de 2026): **70 itens, dos quai
 | D6 · Stakeholder Communication and Lifecycle Management | 7% | 5 |
 | D7 · Developer Productivity and Operational Enablement | 8% | 6 |
 
-**Estado atual:** aparece no menu como "em breve", ainda **sem simulados**.
+**Estado atual:** **4 simulados** (`AP-DIA1-SIM1` a `AP-DIA4-SIM1`, 280 questões; em cada um, 10 não pontuadas e 20 de múltipla resposta), em PT e EN.
 
 ## Várias certificações
 
@@ -250,8 +250,8 @@ O site lê o manifesto e passa a exibir o novo simulado sem nenhuma mudança de 
 | ✅ | Site estático com modo prova, modo estudo, histórico |
 | ✅ | CI e deploy em workflows separados |
 | ✅ | Menu com duas certificações (CCDV-F e CCDV-P), dados e histórico isolados por prova |
-| 🔜 | Simulados do CCAR-P (hoje publicado sem questões) |
-| ✅ | 3 simulados do CCAR-F (Dias 1 a 3, 180 questões) em PT e EN |
+| ✅ | 4 simulados do CCAR-P (Dias 1 a 4, 280 questões) em PT e EN |
+| ✅ | 5 simulados do CCAR-F (Dias 1 a 5, 300 questões) em PT e EN |
 | ✅ | 6 simulados do CCDV-P (Dias 1 a 6, 420 questões) em PT e EN |
 | 🔜 | Plano de 14 dias, com até 3 simulados por dia, aumentando a dificuldade |
 | 🔜 | Ajustar os próximos simulados aos domínios em que o desempenho foi pior |
