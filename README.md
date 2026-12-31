@@ -140,7 +140,7 @@ Segue o **Exam Guide CCAR-P v1.1** (7 de dezembro de 2026): **70 itens, dos quai
 | D6 · Stakeholder Communication and Lifecycle Management | 7% | 5 |
 | D7 · Developer Productivity and Operational Enablement | 8% | 6 |
 
-**Estado atual:** **4 simulados** (`AP-DIA1-SIM1` a `AP-DIA4-SIM1`, 280 questões; em cada um, 10 não pontuadas e 20 de múltipla resposta), em PT e EN.
+**Estado atual:** **5 simulados** (`AP-DIA1-SIM1` a `AP-DIA5-SIM1`, 350 questões; em cada um, 10 não pontuadas e 20 de múltipla resposta), em PT e EN.
 
 ## Várias certificações
 
@@ -250,7 +250,7 @@ O site lê o manifesto e passa a exibir o novo simulado sem nenhuma mudança de 
 | ✅ | Site estático com modo prova, modo estudo, histórico |
 | ✅ | CI e deploy em workflows separados |
 | ✅ | Menu com duas certificações (CCDV-F e CCDV-P), dados e histórico isolados por prova |
-| ✅ | 4 simulados do CCAR-P (Dias 1 a 4, 280 questões) em PT e EN |
+| ✅ | 5 simulados do CCAR-P (Dias 1 a 5, 350 questões) em PT e EN |
 | ✅ | 5 simulados do CCAR-F (Dias 1 a 5, 300 questões) em PT e EN |
 | ✅ | 6 simulados do CCDV-P (Dias 1 a 6, 420 questões) em PT e EN |
 | 🔜 | Plano de 14 dias, com até 3 simulados por dia, aumentando a dificuldade |

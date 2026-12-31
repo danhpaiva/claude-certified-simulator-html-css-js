@@ -140,7 +140,7 @@ It follows the **CCAR-P Exam Guide v1.1** (December 7, 2026): **70 items, of whi
 | D6 · Stakeholder Communication and Lifecycle Management | 7% | 5 |
 | D7 · Developer Productivity and Operational Enablement | 8% | 6 |
 
-**Current state:** **4 practice exams** (`AP-DIA1-SIM1` to `AP-DIA4-SIM1`, 280 questions; each with 10 unscored and 20 multiple-response), in PT and EN.
+**Current state:** **5 practice exams** (`AP-DIA1-SIM1` to `AP-DIA5-SIM1`, 350 questions; each with 10 unscored and 20 multiple-response), in PT and EN.
 
 ## Multiple certifications
 
@@ -250,7 +250,7 @@ The site reads the manifest and shows the new exam with no code changes.
 | ✅ | Static site with exam mode, study mode, history |
 | ✅ | CI and deploy in separate workflows |
 | ✅ | Menu with two certifications (CCDV-F and CCDV-P), data and history kept separate per exam |
-| ✅ | 4 CCAR-P practice exams (Days 1 to 4, 280 questions) in PT and EN |
+| ✅ | 5 CCAR-P practice exams (Days 1 to 5, 350 questions) in PT and EN |
 | ✅ | 5 CCAR-F practice exams (Days 1 to 5, 300 questions) in PT and EN |
 | ✅ | 6 CCDV-P practice exams (Days 1 to 6, 420 questions) in PT and EN |
 | 🔜 | 14-day plan, up to 3 practice exams per day, with rising difficulty |
