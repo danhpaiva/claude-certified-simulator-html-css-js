@@ -1,0 +1,1929 @@
+{
+ "id": "A-DIA5-SIM1",
+ "day": 5,
+ "set": 1,
+ "minutes": 120,
+ "total": 60,
+ "questions": [
+  {
+   "num": 1,
+   "domain": 5,
+   "skill": "Large Codebase Exploration",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://code.claude.com/docs/en/costs",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Para corrigir o reenvio duplicado de um e-mail de cobrança, um desenvolvedor pede: \"investigue o sistema de notificações\". O Claude abre mais de cem arquivos de push, SMS e e-mail e a sessão fica pesada antes de qualquer edição. Qual mudança ataca a causa?",
+    "options": [
+     "Manter o pedido amplo e rodar /compact a cada vinte arquivos lidos, até terminar a investigação.",
+     "Trocar para um modelo com janela de contexto maior, para que caiba nela a leitura de todo o sistema.",
+     "Delimitar o pedido, informando o sintoma, o ponto de partida e o fluxo de cobrança a ser rastreado.",
+     "Ativar o modo de planejamento, para que o Claude leia os mesmos arquivos sem editar nada deles."
+    ],
+    "explanation": "Correta (C): o pedido vago provoca varredura ampla; sintoma, local inicial e escopo permitem ler só o necessário. A: compactar trata o sintoma e ainda lê muito código irrelevante. B: uma janela maior acomoda o desperdício, sem reduzi-lo, e o contexto inchado continua sendo reenviado. D: o modo de planejamento evita edições, mas não limita o que é lido para o contexto."
+   },
+   "en": {
+    "stem": "To fix a billing email being sent twice, a developer asks: \"investigate the notification system\". Claude opens more than a hundred push, SMS and email files and the session grows heavy before any edit. Which change addresses the cause?",
+    "options": [
+     "Keep the broad request and run /compact every twenty files read, until the investigation is over.",
+     "Switch to a model with a larger context window, so that reading the whole system will fit in it.",
+     "Narrow the request by stating the symptom, a starting point and the billing flow to be traced.",
+     "Turn on plan mode, so that Claude reads those very same files without editing any of them."
+    ],
+    "explanation": "Correct (C): a vague request triggers broad scanning; the symptom, a starting location and a scope let it read only what is needed. A: compaction treats the symptom and still reads a lot of irrelevant code. B: a larger window accommodates the waste without reducing it, and the bloated context keeps being resent. D: plan mode prevents edits but does not limit what gets read into context."
+   }
+  },
+  {
+   "num": 2,
+   "domain": 5,
+   "skill": "Information Provenance and Uncertainty",
+   "difficulty": "easy",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Após extrair dados de balanços, notícias e laudos técnicos de cada empresa, uma etapa final gera o dossiê. O prompt pede \"texto corrido e uniforme\". Analistas reclamam que comparar números entre anos ficou difícil e que os achados técnicos se diluem nos parágrafos. O que mudar?",
+    "options": [
+     "Converter o dossiê inteiro em tabelas, inclusive as notícias, para padronizar a leitura de todas as seções",
+     "Pedir o formato adequado a cada conteúdo: tabelas para finanças, prosa para notícias, listas para achados",
+     "Manter o texto corrido e pedir parágrafos mais curtos, destacando em negrito os números mais importantes",
+     "Entregar aos analistas os registros JSON brutos das etapas de extração, sem gerar o dossiê consolidado"
+    ],
+    "explanation": "Correta (B): cada tipo de conteúdo tem um formato que preserva sua utilidade, e a instrução deve pedir isso explicitamente. A: tabelas perdem a narrativa das notícias. C: destaque e parágrafos curtos não permitem comparar séries lado a lado. D: transfere aos analistas a consolidação que o sistema deveria entregar."
+   },
+   "en": {
+    "stem": "After extracting data from balance sheets, news and technical reports for each company, a final step produces the dossier. The prompt asks for \"uniform running text\". Analysts complain that comparing numbers across years became hard and technical findings get lost in paragraphs. What should change?",
+    "options": [
+     "Turn the whole dossier into tables, news included, to standardize how every section of it is read",
+     "Ask for the format suited to each content: tables for financials, prose for news, lists for findings",
+     "Keep the running text and ask for shorter paragraphs, with the most important numbers in bold type",
+     "Hand analysts the raw JSON records from the extraction steps, without producing the consolidated dossier"
+    ],
+    "explanation": "Correct (B): each kind of content has a format that keeps it useful, and the instruction should ask for that explicitly. A: tables lose the narrative of the news. C: bolding and short paragraphs do not allow comparing series side by side. D: it shifts to analysts the consolidation the system should deliver."
+   }
+  },
+  {
+   "num": 3,
+   "domain": 3,
+   "skill": "CLAUDE.md Configuration",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Em um monorepo, a equipe usa o Claude Code para gerar código em doze pacotes. Cada `CLAUDE.md` de pacote repete trechos copiados sobre APIs, banco e interface, e as cópias já divergem. Cada pacote precisa de apenas parte desses padrões, e seus mantenedores sabem quais. Como reorganizar?",
+    "options": [
+     "Guardar cada padrão em um arquivo único e, no CLAUDE.md de cada pacote, importar com @caminho só os aplicáveis",
+     "Reunir todos os padrões no CLAUDE.md da raiz, para que os doze pacotes leiam sempre a mesma versão do texto",
+     "Guardar os padrões no CLAUDE.md pessoal de cada mantenedor, em ~/.claude, que acompanha a pessoa entre pacotes",
+     "Manter as cópias em cada pacote e pedir ao Claude, no início de cada sessão, que compare e atualize os textos"
+    ],
+    "explanation": "Correta (A): a importação com @caminho mantém uma fonte única por padrão e deixa cada pacote incluir apenas o que se aplica a ele. A (B) elimina a divergência, mas carrega em todos os pacotes padrões que não valem para eles. A (C) tira as convenções do controle de versão do projeto, e colegas não as recebem. A (D) conserva a duplicação e depende de um passo manual e probabilístico."
+   },
+   "en": {
+    "stem": "In a monorepo, the team uses Claude Code to generate code in twelve packages. Each package `CLAUDE.md` repeats copied passages about APIs, database and UI, and the copies are already diverging. Each package needs only some of these standards, and its maintainers know which. How should this be reorganized?",
+    "options": [
+     "Keep each standard in a single file and, in each package CLAUDE.md, import with @path only the applicable ones",
+     "Gather all standards in the root CLAUDE.md, so that the twelve packages always read the same version of the text",
+     "Keep the standards in each maintainer's personal CLAUDE.md, in ~/.claude, which follows the person across packages",
+     "Keep the copies in each package and ask Claude, at the start of each session, to compare and update the texts"
+    ],
+    "explanation": "Correct (A): importing with @path keeps a single source per standard and lets each package include only what applies to it. (B) ends the divergence but loads into every package standards that do not apply to it. (C) takes the conventions out of project version control, and colleagues do not get them. (D) keeps the duplication and depends on a manual, probabilistic step."
+   }
+  },
+  {
+   "num": 4,
+   "domain": 4,
+   "skill": "Multi-Instance and Multi-Pass Review",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "O pipeline usa uma instância do Claude para implementar correções e outra, separada, para revisá-las. O revisor aprova quase tudo, inclusive um atalho que os desenvolvedores depois rejeitam. O log mostra que ele recebe o diff junto com a explicação do implementador sobre por que cada escolha é segura. Qual mudança ataca melhor a causa?",
+    "options": [
+     "Instruir o revisor, no system prompt, a desconfiar da explicação recebida e a questionar cada uma das escolhas feitas.",
+     "Passar ao revisor apenas o diff, os requisitos e os critérios de avaliação, sem a justificativa de quem implementou.",
+     "Aumentar o raciocínio estendido do revisor, para que ele pondere a explicação com mais cuidado antes de aprovar.",
+     "Devolver o diff à sessão do implementador e pedir que ela própria faça a revisão, pois conhece o contexto completo."
+    ],
+    "explanation": "Correta (B): o valor da segunda instância vem de avaliar o resultado sem o raciocínio que o produziu; entregar a justificativa reintroduz o mesmo viés. A: pedir desconfiança não remove o enquadramento já presente no contexto. C: mais raciocínio sobre a mesma entrada continua ancorado nela. D: a autorrevisão é justamente a mais enviesada."
+   },
+   "en": {
+    "stem": "The pipeline uses one Claude instance to implement fixes and a separate one to review them. The reviewer approves nearly everything, including a shortcut that developers later reject. The log shows it receives the diff together with the implementer's explanation of why each choice is safe. Which change best addresses the cause?",
+    "options": [
+     "Instruct the reviewer in the system prompt to distrust the explanation it receives and to question each of the choices made.",
+     "Give the reviewer only the diff, the requirements and the evaluation criteria, without the implementer's justification.",
+     "Increase the reviewer's extended thinking, so that it weighs the explanation more carefully before approving the change.",
+     "Send the diff back to the implementer's session and have it do the review itself, since it knows the full context."
+    ],
+    "explanation": "Correct (B): the value of a second instance comes from judging the result without the reasoning that produced it; handing over the justification reintroduces the same bias. A: asking for distrust does not remove the framing already in context. C: more thinking over the same input stays anchored to it. D: self-review is the most biased option."
+   }
+  },
+  {
+   "num": 5,
+   "domain": 4,
+   "skill": "Validation, Retry and Feedback Loops",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Revisores corrigem diariamente campos extraídos errados. A equipe ajusta o prompt a cada reclamação, confere o documento que motivou o ajuste e publica. Semanas depois, descobre que campos antes corretos passaram a falhar em outros documentos. Qual processo evita melhor isso?",
+    "options": [
+     "Acumular os casos corrigidos em um conjunto rotulado e medir nele, por campo, cada versão antes de publicar",
+     "Acrescentar ao fim do prompt uma regra para cada correção recebida e nunca remover nem reescrever as antigas",
+     "Pedir ao modelo que avalie se o novo prompt é melhor que o anterior e publicar quando ele disser que sim",
+     "Testar cada ajuste três vezes no documento que o motivou e publicar quando as três saídas vierem corretas"
+    ],
+    "explanation": "Correta (A): um conjunto de avaliação que cresce com as correções revela regressões em outros documentos e campos antes da publicação. B: empilhar regras não mede o efeito de nenhuma delas. C: a opinião do modelo sobre o prompt não substitui medir saídas contra rótulos. D: repetir o mesmo documento não mostra o efeito nos demais."
+   },
+   "en": {
+    "stem": "Reviewers correct wrongly extracted fields every day. The team tweaks the prompt on each complaint, checks the document that prompted the tweak and ships it. Weeks later they find that fields that used to be right now fail on other documents. Which process best prevents this?",
+    "options": [
+     "Collect the corrected cases into a labeled set and measure each version on it, per field, before shipping",
+     "Append to the end of the prompt one rule for each correction received and never remove or rewrite old ones",
+     "Ask the model to assess whether the new prompt is better than the previous one and ship when it says it is",
+     "Test each tweak three times on the document that motivated it and ship when all three outputs are correct"
+    ],
+    "explanation": "Correct (A): an evaluation set that grows with the corrections reveals regressions on other documents and fields before release. B: piling up rules measures the effect of none. C: the model's opinion of the prompt does not replace measuring outputs against labels. D: repeating the same document does not show the effect on the others."
+   }
+  },
+  {
+   "num": 6,
+   "domain": 1,
+   "skill": "Agent SDK Hooks",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um hook Stop do seu agente autônomo bloqueia o encerramento enquanto os testes de integração falharem. Quando o banco de testes fica fora do ar, o agente passa a alterar código sem relação com a falha, tentando fazer os testes passarem, até esgotar o orçamento. Qual é a melhor correção?",
+    "options": [
+     "Aumentar o limite de turnos e o orçamento, para que o agente tenha mais tentativas de fazer os testes passarem",
+     "Mover a execução dos testes para um hook PostToolUse em Edit, que devolve o erro depois de cada alteração feita",
+     "Fazer o hook reconhecer que já forçou uma continuação e então deixar encerrar relatando a falha",
+     "Acrescentar ao system prompt que o agente não deve mudar código sem relação com a falha nem insistir demais"
+    ],
+    "explanation": "Correta (C): o hook precisa saber que já forçou uma continuação e ter uma saída para falhas que o agente não resolve, informando-as em vez de bloquear sem fim. A: mais tentativas não consertam o banco fora do ar e aumentam as mudanças indevidas. B: o agente continua recebendo um erro que não é do código, agora a cada edição. D: a orientação não altera o hook, que segue impedindo o encerramento."
+   },
+   "en": {
+    "stem": "A Stop hook in your autonomous agent blocks it from finishing while the integration tests fail. When the test database is down, the agent starts changing code unrelated to the failure, trying to make the tests pass, until the budget runs out. What is the best fix?",
+    "options": [
+     "Raise the turn limit and the budget, so that the agent gets more attempts at making the tests pass in the end",
+     "Move the test run to a PostToolUse hook on Edit, which returns the error after every change that gets made",
+     "Have the hook detect that it already forced a continuation, then let it finish and report the failure",
+     "Add to the system prompt that the agent must not change unrelated code and should not be too insistent"
+    ],
+    "explanation": "Correct (C): the hook needs to know it already forced a continuation and to have a way out for failures the agent cannot fix, reporting them instead of blocking forever. A: more attempts do not bring the database back and increase the unwanted changes. B: the agent keeps receiving an error that is not in the code, now on every edit. D: the guidance does not change the hook, which keeps preventing the run from ending."
+   }
+  },
+  {
+   "num": 7,
+   "domain": 5,
+   "skill": "Conversation Context Management",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um pipeline revisa um PR grande com um passo por arquivo e, depois, um passo de integração. Cada passo por arquivo devolve a análise em prosa, com trechos copiados e o raciocínio completo. O passo de integração estoura o orçamento de contexto e deixa de ver mudanças de contrato. Qual é a melhor correção?",
+    "options": [
+     "Fazer cada passo por arquivo devolver um resumo estruturado: contratos alterados, achados e referências de arquivo e linha.",
+     "Cortar a saída de cada passo por arquivo em um número fixo de caracteres antes de entregá-la ao passo de integração.",
+     "Trocar o passo de integração por um modelo de janela maior, mantendo as saídas dos passos por arquivo como estão hoje.",
+     "Eliminar o passo de integração e pedir a cada passo por arquivo que também avalie o efeito da mudança nos demais."
+    ],
+    "explanation": "Correta (A): o agente anterior deve entregar o que o posterior precisa, em forma condensada e estruturada, preservando contratos e localizações para abrir o código quando necessário. B: o corte é cego e pode remover justamente o contrato alterado. C: adia o problema e mantém o ruído que dilui a atenção. D: cada passo isolado não enxerga o fluxo entre arquivos."
+   },
+   "en": {
+    "stem": "A pipeline reviews a large PR with one pass per file and then an integration pass. Each per-file pass returns its analysis as prose, with copied snippets and its full reasoning. The integration pass blows its context budget and stops seeing contract changes. What is the best fix?",
+    "options": [
+     "Have each per-file pass return a structured summary: changed contracts, findings, and file and line references.",
+     "Cut each per-file pass output to a fixed number of characters before handing it over to the integration pass.",
+     "Move the integration pass to a model with a larger window, keeping the per-file pass outputs as they are today.",
+     "Remove the integration pass and ask each per-file pass to also assess the effect of its change on the others."
+    ],
+    "explanation": "Correct (A): the upstream agent should hand over what the downstream one needs, condensed and structured, keeping contracts and locations so code can be opened when necessary. B: blind truncation may remove exactly the changed contract. C: postpones the problem and keeps the noise that dilutes attention. D: an isolated pass cannot see the flow between files."
+   }
+  },
+  {
+   "num": 8,
+   "domain": 5,
+   "skill": "Conversation Context Management",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://code.claude.com/docs/en/costs",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Em sessões longas de refatoração, a compactação automática às vezes descarta a lista de arquivos já alterados e o comando de teste usado. Ninguém percebe o momento em que ela ocorre. O time quer que o resumo preserve esses itens em todas as sessões do repositório. O que fazer?",
+    "options": [
+     "Registrar no CLAUDE.md da raiz instruções de compactação que peçam para manter esses dois itens.",
+     "Orientar cada desenvolvedor a rodar /compact com uma instrução de foco quando achar que a sessão está longa.",
+     "Criar um hook PreCompact que salve a transcrição em disco antes de cada compactação automática.",
+     "Pedir ao Claude, no início de cada sessão, que não esqueça a lista de arquivos nem o comando de teste."
+    ],
+    "explanation": "Correta (A): o CLAUDE.md aceita instruções sobre o que preservar na compactação, valendo para todos e sem depender de alguém agir na hora. B: depende de cada pessoa antecipar a compactação automática, o que o cenário mostra não acontecer. C: arquivar a transcrição preserva uma cópia, mas não muda o que o resumo mantém no contexto. D: o pedido feito na conversa é justamente parte do que pode se perder ao resumir, e precisa ser repetido."
+   },
+   "en": {
+    "stem": "In long refactoring sessions, automatic compaction sometimes drops the list of files already changed and the test command in use. Nobody notices when it happens. The team wants the summary to preserve these items in every session in the repository. What should they do?",
+    "options": [
+     "Add compaction instructions to the root CLAUDE.md file asking the summary to keep those two items.",
+     "Tell each developer to run /compact with a focus instruction whenever they feel the session is long.",
+     "Create a PreCompact hook that saves the transcript to disk before every automatic compaction runs.",
+     "Ask Claude at the start of each session not to forget the file list or the test command being used."
+    ],
+    "explanation": "Correct (A): CLAUDE.md accepts instructions about what to preserve during compaction, applying to everyone without anyone having to act at the right moment. B: it depends on each person anticipating automatic compaction, which the scenario shows does not happen. C: archiving the transcript keeps a copy but does not change what the summary keeps in context. D: a request made in the conversation is part of what may be lost when summarizing, and must be repeated."
+   }
+  },
+  {
+   "num": 9,
+   "domain": 3,
+   "skill": "CI/CD Integration",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://code.claude.com/docs/en/headless",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um job roda `claude -p` para aplicar correções de lint nos arquivos; o commit é feito depois por outra etapa do pipeline. O log mostra que as edições de arquivo são negadas por falta de aprovação, e o job termina sem mudanças. O job só precisa editar arquivos e rodar `npm run lint`. Qual configuração é a mais adequada?",
+    "options": [
+     "Adicionar ao prompt que o job é automatizado e que o Claude está autorizado a editar arquivos sem pedir confirmação.",
+     "Usar --permission-mode acceptEdits e liberar em --allowedTools somente o comando de lint de que o job precisa.",
+     "Rodar com --dangerously-skip-permissions, que elimina as solicitações de aprovação para qualquer ferramenta.",
+     "Usar --permission-mode dontAsk, que evita os pedidos de aprovação e, assim, deixa as edições prosseguirem."
+    ],
+    "explanation": "Correta (B): acceptEdits aprova a escrita de arquivos e a regra em allowedTools cobre o único comando necessário, mantendo o restante sob controle. A: texto no prompt não concede permissão. C: resolve, mas libera muito além do necessário. D: dontAsk nega o que pediria aprovação, então as edições continuariam bloqueadas."
+   },
+   "en": {
+    "stem": "A job runs `claude -p` to apply lint fixes to the files; a later pipeline step creates the commit. The log shows file edits are denied for lack of approval, and the job ends with no changes. The job only needs to edit files and run `npm run lint`. Which configuration is most appropriate?",
+    "options": [
+     "Add to the prompt that the job is automated and that Claude is authorized to edit files without asking for confirmation.",
+     "Use --permission-mode acceptEdits and allow in --allowedTools only the specific lint command that the job needs to run.",
+     "Run with --dangerously-skip-permissions, which removes approval requests for every tool the job might call.",
+     "Use --permission-mode dontAsk, which avoids approval requests and therefore lets the file edits go through."
+    ],
+    "explanation": "Correct (B): acceptEdits approves file writes and the allowedTools rule covers the only command needed, keeping everything else controlled. A: prompt text grants no permission. C: it works but opens far more than needed. D: dontAsk denies whatever would prompt, so the edits would stay blocked."
+   }
+  },
+  {
+   "num": 10,
+   "domain": 1,
+   "skill": "Subagent Invocation and Context Passing",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Sua aplicação com o Agent SDK define regras no system prompt do agente principal, como usar `pnpm` e nunca alterar a pasta `vendor/`. O agente principal obedece, mas o subagente que gera boilerplate roda `npm install` e edita `vendor/`. A aplicação carrega as configurações do projeto. Qual é a melhor correção?",
+    "options": [
+     "Repetir as regras no campo description do subagente, que é o texto lido para decidir quando delegar a tarefa",
+     "Pedir ao agente principal, no system prompt, que verifique se o subagente seguiu as regras depois de cada tarefa",
+     "Levar essas regras para o CLAUDE.md do projeto, que os subagentes desta aplicação também recebem ao iniciar",
+     "Aumentar o limite de turnos do subagente, para que ele tenha espaço de descobrir as convenções pelo código"
+    ],
+    "explanation": "Correta (C): um subagente (que não seja fork) não recebe o system prompt nem a conversa do pai, mas recebe o CLAUDE.md do projeto quando essa origem é carregada; regras que valem para todos pertencem a ele. A (A) confunde a description, usada para escolher o subagente, com as instruções que ele segue. A (B) só detecta o erro depois de ocorrido, e de forma probabilística. A (D) não entrega as regras e deixa o subagente adivinhar."
+   },
+   "en": {
+    "stem": "Your Agent SDK application defines rules in the main agent's system prompt, such as using `pnpm` and never changing the `vendor/` folder. The main agent complies, but the subagent that generates boilerplate runs `npm install` and edits `vendor/`. The application loads project settings. What is the best fix?",
+    "options": [
+     "Repeat the rules in the subagent's description field, which is the text read to decide when to delegate the task",
+     "Ask the main agent, in its system prompt, to check whether the subagent followed the rules after each task",
+     "Move those rules into the project's CLAUDE.md, which the subagents in this application also receive when they start",
+     "Raise the subagent's turn limit, so that it has room to discover the conventions from the code"
+    ],
+    "explanation": "Correct (C): a subagent (other than a fork) does not receive the parent's system prompt or conversation, but it does receive the project CLAUDE.md when that source is loaded; rules that apply to everyone belong there. (A) confuses the description, used to pick the subagent, with the instructions it follows. (B) only detects the error after it happened, and probabilistically. (D) does not deliver the rules and leaves the subagent guessing."
+   }
+  },
+  {
+   "num": 11,
+   "domain": 4,
+   "skill": "Structured Output with Tool Use",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "A ferramenta de extração de notas tem os campos obrigatórios `party_1_tax_id` e `party_2_tax_id`, ambos string e sem descrição. Todas as saídas obedecem ao esquema, mas em vários leiautes os documentos do emitente e do destinatário aparecem trocados. Qual é a melhor mudança?",
+    "options": [
+     "Ativar strict na definição da ferramenta, para que a API garanta que cada número caia no campo certo",
+     "Unir os dois campos em uma lista de strings e deixar o sistema de destino deduzir o papel pela posição",
+     "Validar no código se os dois números têm dígitos verificadores corretos e rejeitar os que não tiverem",
+     "Renomear os campos por papel, como issuer_tax_id e recipient_tax_id, e descrever como reconhecer cada um"
+    ],
+    "explanation": "Correta (D): o erro é semântico; nomes e descrições claros dizem ao modelo o que vai em cada campo. A: strict garante a forma, como tipos e campos obrigatórios, não o significado do valor. B: a posição na lista mantém a ambiguidade e a transfere para o destino. C: números trocados continuam válidos e passariam na conferência."
+   },
+   "en": {
+    "stem": "The invoice extraction tool has the required fields `party_1_tax_id` and `party_2_tax_id`, both strings with no description. Every output conforms to the schema, but on several layouts the issuer and recipient tax IDs come out swapped. What is the best change?",
+    "options": [
+     "Enable strict on the tool definition, so that the API guarantees each number lands in the right field",
+     "Merge both fields into a list of strings and let the downstream system infer each role from its position",
+     "Validate in code that both numbers have correct check digits and reject the ones that do not have them",
+     "Rename the fields by role, such as issuer_tax_id and recipient_tax_id, and describe how to spot each one"
+    ],
+    "explanation": "Correct (D): the error is semantic; clear names and descriptions tell the model what goes in each field. A: strict guarantees shape, such as types and required fields, not the meaning of a value. B: list position keeps the ambiguity and pushes it downstream. C: swapped numbers are still valid and would pass the check."
+   }
+  },
+  {
+   "num": 12,
+   "domain": 1,
+   "skill": "Session State, Resumption and Forking",
+   "difficulty": "easy",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://code.claude.com/docs/en/sessions",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um desenvolvedor alterna, ao longo de vários dias, entre duas investigações no mesmo repositório com o Claude Code: um vazamento de memória e uma migração de autenticação. Ele quer voltar sempre à conversa certa sem reexplicar o contexto. O que fazer?",
+    "options": [
+     "Usar sempre claude --continue, que reabre no diretório a conversa usada por último, seja qual for o assunto dela.",
+     "Iniciar uma sessão nova a cada dia e colar nela o histórico do terminal da investigação desejada.",
+     "Manter as duas investigações em uma única sessão e rodar /compact sempre que trocar de assunto.",
+     "Nomear cada sessão com /rename e, depois, retomar a desejada usando claude --resume seguido do nome dela."
+    ],
+    "explanation": "Correta (D): o nome identifica cada conversa, e claude --resume <nome> retoma exatamente aquela com o histórico. A: --continue reabre a conversa mais recente do diretório; ele não escolhe pelo assunto. B: colar o histórico é manual, incompleto e gasta contexto à toa. C: misturar as duas investigações polui o contexto, e compactar resume ambas sem separá-las."
+   },
+   "en": {
+    "stem": "Over several days, a developer alternates between two investigations in the same repository with Claude Code: a memory leak and an authentication migration. They want to get back to the right conversation every time without re-explaining context. What should they do?",
+    "options": [
+     "Always use claude --continue, which reopens the conversation last used in the directory, whatever its topic was.",
+     "Start a new session every day and paste into it the terminal history of the investigation they want.",
+     "Keep both investigations in a single session and run /compact every time they switch topics.",
+     "Name each session with /rename and later resume the one they need using claude --resume followed by its name."
+    ],
+    "explanation": "Correct (D): the name identifies each conversation, and claude --resume <name> resumes exactly that one with its history. A: --continue reopens the most recent conversation in the directory; it does not choose by topic. B: pasting history is manual, incomplete and wastes context. C: mixing both investigations pollutes the context, and compaction summarizes both without separating them."
+   }
+  },
+  {
+   "num": 13,
+   "domain": 5,
+   "skill": "Information Provenance and Uncertainty",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Em um job de revisão, um coordenador junta os achados de subagentes, alguns obtidos de relatórios de análise guardados em cache. Depois de um novo push, o comentário final citou como atuais problemas já corrigidos, com linhas que não existem mais, e nada no achado indicava de qual versão ele vinha. Qual é a melhor mudança?",
+    "options": [
+     "Pedir ao coordenador que descarte os achados que lhe pareçam antigos, comparando o texto de cada um com o diff",
+     "Exigir em cada achado o commit analisado e aceitar como atuais só os que correspondem ao commit em revisão",
+     "Publicar todos os achados com um aviso geral de que alguns podem se referir a versões anteriores do código",
+     "Fazer os subagentes devolverem os achados sem número de linha, para que mudanças de posição não os afetem"
+    ],
+    "explanation": "Correta (B): cada achado precisa carregar sua origem, aqui o commit analisado, para que o coordenador verifique em código se ele vale para a versão atual e trate o restante como não analisado. A (A) depende de adivinhar a idade pelo texto. A (C) transfere a triagem aos revisores e reduz a confiança em todos os achados. A (D) esconde o sintoma e retira a localização que permite conferir."
+   },
+   "en": {
+    "stem": "In a review job, a coordinator merges findings from subagents, some taken from cached analysis reports. After a new push, the final comment presented already fixed problems as current, with lines that no longer exist, and nothing in the finding showed which version it came from. What is the best change?",
+    "options": [
+     "Ask the coordinator to discard the findings that look old to it, comparing the text of each one with the diff",
+     "Require each finding to carry the analyzed commit and accept as current only those matching the one in review",
+     "Post all the findings with a general warning that some of them may refer to earlier versions of the code",
+     "Have the subagents return findings without line numbers, so that changes in position do not affect them at all"
+    ],
+    "explanation": "Correct (B): each finding must carry its origin, here the analyzed commit, so the coordinator can check in code whether it applies to the current version and treat the rest as not analyzed. (A) depends on guessing age from the text. (C) pushes triage onto reviewers and lowers trust in every finding. (D) hides the symptom and removes the location that allows checking."
+   }
+  },
+  {
+   "num": 14,
+   "domain": 1,
+   "skill": "Subagent Invocation and Context Passing",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Sua aplicação com o Agent SDK oferece revisão de código por um subagente. Para branches de release, a equipe quer um revisor com modelo mais capaz e instruções mais rigorosas; nos demais, um revisor rápido e econômico. A aplicação conhece o branch antes de iniciar. Qual é o melhor desenho?",
+    "options": [
+     "Usar sempre o modelo mais capaz no agente principal e no revisor, para qualquer branch analisado",
+     "Montar a AgentDefinition do revisor em código, escolhendo modelo e prompt conforme o branch",
+     "Descrever as duas exigências no system prompt principal e deixar o Claude ajustar o próprio revisor",
+     "Definir um único revisor e citar o nome do branch na description, para que ele adapte o rigor sozinho"
+    ],
+    "explanation": "Correta (B): a definição programática pode ser criada em tempo de execução, e a aplicação, que já conhece o branch, decide de forma determinística o modelo e as instruções. A: paga o custo maior em todos os branches, contra o requisito de economia. C: uma orientação em prosa não reescreve o prompt de sistema do subagente e deixa a escolha do modelo sujeita à decisão do Claude. D: a description serve para decidir quando delegar; ela não muda o modelo nem o rigor das instruções."
+   },
+   "en": {
+    "stem": "Your Agent SDK application offers code review through a subagent. For release branches, the team wants a reviewer with a more capable model and stricter instructions; for the others, a fast and economical reviewer. The application knows the branch before starting. What is the best design?",
+    "options": [
+     "Always use the most capable model for both the main agent and the reviewer, whatever branch is analyzed",
+     "Build the reviewer's AgentDefinition in code, choosing its model and its prompt according to the branch",
+     "Describe both requirements in the main system prompt and let Claude adjust its own reviewer as needed",
+     "Define a single reviewer and name the branch in its description, so that it adapts its rigor by itself"
+    ],
+    "explanation": "Correct (B): a programmatic definition can be created at runtime, and the application, which already knows the branch, decides the model and instructions deterministically. A: it pays the higher cost on every branch, against the economy requirement. C: prose guidance does not rewrite the subagent's system prompt and leaves the choice of model up to Claude's judgment. D: the description is used to decide when to delegate; it changes neither the model nor how strict the instructions are."
+   }
+  },
+  {
+   "num": 15,
+   "domain": 5,
+   "skill": "Conversation Context Management",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://www.anthropic.com/engineering/contextual-retrieval",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Contratos de 200 páginas são divididos em blocos, extraídos em requisições independentes. O capítulo 1 define que todos os valores estão em milhares e quem é a \"Contratada\". Nos blocos seguintes, os valores saem mil vezes menores e a parte aparece como \"Contratada\". O que fazer?",
+    "options": [
+     "Reduzir o tamanho dos blocos, para que o modelo leia cada um com mais atenção e erre menos nos valores",
+     "Acrescentar ao prompt que o modelo deve deduzir a unidade monetária pela ordem de grandeza de cada valor",
+     "Extrair antes as definições e convenções gerais e incluí-las em cada requisição de bloco, junto ao trecho",
+     "Corrigir no código multiplicando por mil todo valor que ficar abaixo de um limite mínimo pré-definido"
+    ],
+    "explanation": "Correta (C): cada requisição independente só enxerga o seu trecho; levar as definições a cada bloco devolve o contexto que a divisão retirou. A: blocos menores separam ainda mais o texto das definições. B: a ordem de grandeza não informa a unidade com segurança. D: um limite arbitrário altera valores legítimos e não resolve o nome da parte."
+   },
+   "en": {
+    "stem": "200-page contracts are split into chunks and extracted in independent requests. Chapter 1 states that all amounts are in thousands and who the \"Contractor\" is. In later chunks, amounts come out a thousand times too small and the party appears as \"Contractor\". What should you do?",
+    "options": [
+     "Reduce the chunk size, so that the model reads each one more carefully and makes fewer mistakes on amounts",
+     "Add to the prompt that the model should infer the currency unit from the order of magnitude of each amount",
+     "First extract the general definitions and conventions and include them in every chunk request with the text",
+     "Fix it in code by multiplying by one thousand every amount that falls below a predefined minimum threshold"
+    ],
+    "explanation": "Correct (C): each independent request sees only its own excerpt; carrying the definitions into every chunk restores the context that splitting removed. A: smaller chunks separate the text even further from the definitions. B: magnitude does not reliably tell the unit. D: an arbitrary threshold alters legitimate values and does not fix the party name."
+   }
+  },
+  {
+   "num": 16,
+   "domain": 5,
+   "skill": "Large Codebase Exploration",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://code.claude.com/docs/en/sub-agents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Na fase 1, o Claude mapeou a arquitetura e concluiu que os módulos só acessam dados por uma camada de repositório. Na fase 2, três subagentes geram funcionalidades em paralelo; dois releem os mesmos arquivos e um escreve SQL direto no serviço. O que mudar?",
+    "options": [
+     "Resumir as principais conclusões da fase 1 e incluí-las no prompt de delegação de cada subagente da fase 2.",
+     "Contar que cada subagente já vê o histórico da conversa principal e apenas pedir que o releia com atenção.",
+     "Executar os três subagentes em sequência, para que cada um observe o que o anterior fez na própria conversa.",
+     "Aumentar o limite de turnos dos subagentes, para que cada um tenha tempo de redescobrir toda a arquitetura."
+    ],
+    "explanation": "Correta (A): o subagente começa com contexto próprio, sem a conversa principal; o resumo das descobertas no prompt evita releituras e premissas erradas. B: um subagente comum não vê o histórico da conversa principal. C: rodar em sequência não faz um subagente enxergar a conversa do outro. D: mais turnos gastam mais em redescoberta e não garantem a mesma conclusão."
+   },
+   "en": {
+    "stem": "In phase 1, Claude mapped the architecture and concluded that modules only access data through a repository layer. In phase 2, three subagents build features in parallel; two reread the same files and one writes SQL directly in a service. What should change?",
+    "options": [
+     "Summarize the key conclusions of phase 1 and include them in the delegation prompt of every phase 2 subagent.",
+     "Count on each subagent already seeing the main conversation history and just ask it to reread it carefully.",
+     "Run the three subagents in sequence, so that each one observes what the previous one did in its own conversation.",
+     "Raise the subagents' turn limit, so that each one has enough time to rediscover the whole architecture."
+    ],
+    "explanation": "Correct (A): a subagent starts with its own context, without the main conversation; putting the findings in the prompt avoids rereading and wrong assumptions. B: a regular subagent does not see the main conversation history. C: running in sequence does not let one subagent see another's conversation. D: more turns spend more on rediscovery and do not guarantee the same conclusion."
+   }
+  },
+  {
+   "num": 17,
+   "domain": 2,
+   "skill": "Tool Distribution and Tool Choice",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Seu loop sobre a Messages API usa um modelo que aceita uso forçado de ferramentas. Para impedir respostas sem consultar o código, alguém definiu `tool_choice: {\"type\": \"any\"}` em todas as requisições. Desde então o agente nunca conclui: segue lendo arquivos até o limite de iterações. O que fazer?",
+    "options": [
+     "Manter any em todas as requisições e pedir no system prompt que o agente responda em texto ao terminar",
+     "Usar auto no loop e, em código, só aceitar a resposta final se alguma leitura já tiver sido feita",
+     "Manter any e acrescentar disable_parallel_tool_use, para que o agente avance uma ferramenta por vez",
+     "Manter any e reduzir o limite de iterações, entregando como resposta o último resultado de ferramenta"
+    ],
+    "explanation": "Correta (B): com any o modelo é obrigado a chamar uma ferramenta, logo nunca responde com end_turn; auto permite concluir, e a verificação em código mantém a garantia de que o código foi consultado. A: a instrução em prosa não vence a configuração que obriga a chamada. C: uma ferramenta por vez continua sendo obrigatória em toda requisição. D: corta mais cedo e entrega dado bruto no lugar da resposta."
+   },
+   "en": {
+    "stem": "Your loop on the Messages API uses a model that accepts forced tool use. To prevent answers given without consulting the code, someone set `tool_choice: {\"type\": \"any\"}` on every request. Since then the agent never finishes: it keeps reading files until the iteration limit. What should you do?",
+    "options": [
+     "Keep any on every request and ask in the system prompt that the agent answer in text when it is done",
+     "Use auto in the loop and, in code, accept the final answer only if some file has already been read",
+     "Keep any and add disable_parallel_tool_use, so that the agent moves forward one tool at a time",
+     "Keep any and lower the iteration limit, delivering the last tool result to the user as the answer"
+    ],
+    "explanation": "Correct (B): with any the model must call a tool, so it never answers with end_turn; auto lets it finish, and the check in code keeps the guarantee that the code was consulted. A: a prose instruction does not override the setting that forces the call. C: one tool at a time is still mandatory on every request. D: it cuts off earlier and hands over raw data instead of the answer."
+   }
+  },
+  {
+   "num": 18,
+   "domain": 1,
+   "skill": "Session State, Resumption and Forking",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://code.claude.com/docs/en/sessions",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um desenvolvedor executou `claude --resume pagamentos` em dois terminais ao mesmo tempo: em um, depurava o webhook; no outro, escrevia a documentação. Ao retomar no dia seguinte, faltam trechos de uma das conversas. Como trabalhar assim sem perder histórico?",
+    "options": [
+     "Abrir cada terminal em um git worktree próprio e retomar nos dois a mesma sessão pagamentos.",
+     "Rodar /compact nos dois terminais antes de sair, para que os resumos sejam unidos na retomada.",
+     "Usar claude --continue no segundo terminal, que cria uma cópia automática da sessão aberta.",
+     "Acrescentar --fork-session ao retomar, para cada terminal gravar em uma sessão própria."
+    ],
+    "explanation": "Correta (D): duas instâncias na mesma sessão escrevem na mesma transcrição; o fork copia o histórico para um ID novo e cada linha segue separada. A: worktrees isolam arquivos, mas retomar a mesma sessão ainda compartilha a transcrição. B: compactar não une conversas paralelas nem separa os registros. C: --continue retoma a conversa mais recente sem criar cópia; o fork precisa ser pedido."
+   },
+   "en": {
+    "stem": "A developer ran `claude --resume payments` in two terminals at once: in one he was debugging the webhook, in the other writing documentation. When he resumed the next day, parts of one conversation were missing. How can he work like this without losing history?",
+    "options": [
+     "Open each terminal in its own git worktree and resume the same payments session in both.",
+     "Run /compact in both of the terminals before exiting, so that the two summaries get merged on the next resume.",
+     "Use claude --continue in the second terminal, which makes an automatic copy of the open session.",
+     "Add --fork-session when resuming, so that each terminal writes its messages to a session of its own."
+    ],
+    "explanation": "Correct (D): two instances on the same session write to the same transcript; a fork copies the history into a new ID and each line stays separate. A: worktrees isolate files, but resuming the same session still shares the transcript. B: compaction does not merge parallel conversations or separate the records. C: --continue resumes the most recent conversation without copying it; a fork must be requested."
+   }
+  },
+  {
+   "num": 19,
+   "domain": 1,
+   "skill": "Workflow Enforcement and Handoff",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Em um pipeline, o prompt manda o Claude rodar o verificador de vulnerabilidades e só depois resumir o PR com base no relatório. Em parte das execuções, o resumo sai sem que o verificador tenha rodado. A verificação é obrigatória em todo PR. Qual é a melhor mudança?",
+    "options": [
+     "Rodar o verificador como etapa própria do pipeline, antes do Claude, e só chamar o Claude quando o relatório existir.",
+     "Reescrever a instrução em maiúsculas, no início do prompt, avisando que pular o verificador é uma falha grave e inaceitável.",
+     "Incluir no prompt dois exemplos de execuções em que o Claude chama o verificador antes de escrever o resumo do PR.",
+     "Pedir que o Claude declare no final do resumo se rodou o verificador, para que os revisores confiram essa linha."
+    ],
+    "explanation": "Correta (A): quando um passo é obrigatório e sempre o mesmo, o pipeline deve executá-lo em código; a ordem passa a ser garantida e não depende de decisão do modelo. B: ênfase melhora a adesão, mas continua havendo taxa de falha. C: exemplos também são orientação probabilística. D: a autodeclaração pode estar errada e transfere o controle para pessoas, depois do fato."
+   },
+   "en": {
+    "stem": "In a pipeline, the prompt tells Claude to run the vulnerability scanner and only then summarize the PR based on its report. In some runs the summary is produced without the scanner ever running. The scan is mandatory on every PR. What is the best change?",
+    "options": [
+     "Run the scanner as its own pipeline step before Claude, and only invoke Claude when the scan report exists.",
+     "Rewrite the instruction in capitals at the top of the prompt, warning that skipping the scanner is a serious failure.",
+     "Add two examples to the prompt of runs in which Claude calls the scanner before writing the PR summary.",
+     "Ask Claude to state at the end of the summary whether it ran the scanner, so reviewers can check that line."
+    ],
+    "explanation": "Correct (A): when a step is mandatory and always the same, the pipeline should run it in code; the order is then guaranteed and does not depend on a model decision. B: emphasis improves adherence but a failure rate remains. C: examples are also probabilistic guidance. D: self-reporting can be wrong and moves the control to people, after the fact."
+   }
+  },
+  {
+   "num": 20,
+   "domain": 1,
+   "skill": "Task Decomposition",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Clientes enviam um único PDF digitalizado com várias notas e recibos em sequência, em quantidade e ordem variáveis. Uma só chamada extrai tudo, e os logs mostram valores de um documento atribuídos a outro e documentos omitidos, sobretudo nos arquivos longos. Como decompor a tarefa?",
+    "options": [
+     "Separar primeiro os documentos e suas páginas, extrair cada um em uma chamada própria e conferir a cobertura",
+     "Manter a chamada única e pedir no prompt que o modelo confira duas vezes, antes de responder, se não pulou nem misturou nada",
+     "Dividir o arquivo em blocos fixos de duas páginas e extrair cada bloco em uma chamada separada dos demais",
+     "Fazer uma chamada por campo sobre o arquivo inteiro e depois juntar os valores pela ordem em que aparecem"
+    ],
+    "explanation": "Correta (A): identificar os limites de cada documento e depois extrair um por vez dá atenção focada, impede a mistura, e a conferência de que toda página foi atribuída revela omissões. B: a mesma chamada sobrecarregada continua, e a autoconferência não a divide. C: blocos fixos cortam documentos ao meio ou juntam dois no mesmo bloco. D: listas separadas por campo perdem o vínculo entre valores e documentos, e a ordem não o recupera com segurança."
+   },
+   "en": {
+    "stem": "Customers upload a single scanned PDF with several invoices and receipts in sequence, in varying number and order. One call extracts everything, and logs show values from one document attributed to another and documents left out, especially in long files. How should the task be decomposed?",
+    "options": [
+     "First separate the documents and their pages, extract each one in its own call and then check coverage",
+     "Keep the single call and ask in the prompt for the model to check twice, before answering, that nothing was skipped or mixed",
+     "Split the file into fixed blocks of two pages and extract each block in a call separate from all the others",
+     "Make one call per field over the whole file and then join the values by the order in which they appear"
+    ],
+    "explanation": "Correct (A): finding each document's boundaries and then extracting one at a time gives focused attention and prevents mixing, and checking that every page was assigned reveals omissions. B: the same overloaded call remains, and self-checking does not divide it. C: fixed blocks cut documents in half or put two in the same block. D: separate per-field lists lose the link between values and documents, and order does not reliably restore it."
+   }
+  },
+  {
+   "num": 21,
+   "domain": 2,
+   "skill": "MCP Server Integration",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://code.claude.com/docs/en/mcp",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "A equipe atualizou a entrada do servidor `tickets` no `.mcp.json` versionado para apontar à nova URL, e todos passaram a ver os dados novos, menos uma desenvolvedora. O repositório dela está atualizado e a sessão é nova, mas as consultas ainda trazem dados de um ambiente de testes que ela configurou semanas atrás com `claude mcp add`, sem informar escopo. Qual é a causa?",
+    "options": [
+     "As definições dos dois escopos são mescladas campo a campo, e a URL antiga permanece por ter sido gravada antes",
+     "O Claude Code guarda em cache os resultados do servidor antigo e continua respondendo com eles em sessões novas",
+     "O servidor de escopo de projeto só é lido na primeira vez que o repositório é aberto e depois fica congelado",
+     "A entrada local dela, de mesmo nome, tem precedência sobre a do projeto e substitui toda a definição do servidor"
+    ],
+    "explanation": "Correta (D): sem escopo informado, claude mcp add grava no escopo local, que tem precedência sobre o de projeto quando o nome é igual; a entrada inteira de maior precedência é usada. Basta remover a definição local. A (A) está errada porque não há mesclagem de campos entre escopos. A (B) atribui o sintoma a um cache de resultados que não explica a diferença entre máquinas. A (C) é falsa: os demais passaram a ver a mudança feita no arquivo do projeto."
+   },
+   "en": {
+    "stem": "The team updated the `tickets` server entry in the versioned `.mcp.json` to point to the new URL, and everyone started seeing the new data except one developer. Her repository is up to date and the session is new, but queries still return data from a test environment she configured weeks ago with `claude mcp add`, without specifying a scope. What is the cause?",
+    "options": [
+     "The definitions from both scopes are merged field by field, and the old URL remains because it was the one written first",
+     "Claude Code caches results from the old server and keeps answering with them in new sessions",
+     "A project-scoped server is read only the first time the repository is opened and then stays frozen",
+     "Her local entry with the same name takes precedence over the project one and replaces the whole server definition"
+    ],
+    "explanation": "Correct (D): with no scope given, claude mcp add writes to local scope, which takes precedence over project scope when the name is the same; the whole highest-precedence entry is used. Removing the local definition fixes it. (A) is wrong because fields are not merged across scopes. (B) blames a result cache, which does not explain the difference between machines. (C) is false: the others did see the change made in the project file."
+   }
+  },
+  {
+   "num": 22,
+   "domain": 4,
+   "skill": "Structured Output with Tool Use",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Em contratos, o campo `renovacao_automatica` é um booleano obrigatório. Revisores notaram que, em cláusulas contraditórias ou vagas, o registro traz `true` ou `false` com a mesma aparência de um caso claro. O sistema de destino precisa distinguir esses casos. O que fazer?",
+    "options": [
+     "Manter o booleano e instruir o modelo, no prompt, a responder false sempre que a cláusula gerar dúvida",
+     "Trocar o booleano por um enum com sim, não e incerto, pedindo o trecho da cláusula quando for incerto",
+     "Tornar o campo opcional e orientar o sistema de destino a tratar a ausência dele como um não da cláusula",
+     "Trocar o booleano por uma string livre, na qual o modelo explique com as palavras dele o que entendeu"
+    ],
+    "explanation": "Correta (B): o enum dá ao modelo uma saída legítima para a ambiguidade, e o trecho permite que um revisor decida. A: transforma dúvida em uma negativa que parece certa. C: a ausência tratada como não esconde o mesmo problema. D: texto livre não é confiável para o destino separar os casos."
+   },
+   "en": {
+    "stem": "In contracts, the `renovacao_automatica` (auto-renewal) field is a required boolean. Reviewers noticed that for contradictory or vague clauses the record shows `true` or `false` looking just like a clear case. The downstream system needs to tell these cases apart. What should you do?",
+    "options": [
+     "Keep the boolean and instruct the model, in the prompt, to answer false whenever the clause raises doubt",
+     "Replace the boolean with an enum of yes, no and unclear, asking for the clause excerpt when unclear",
+     "Make the field optional and tell the downstream system to treat its absence as a no for that clause",
+     "Replace the boolean with a free string in which the model explains in its own words what it understood"
+    ],
+    "explanation": "Correct (B): the enum gives the model a legitimate way out for ambiguity, and the excerpt lets a reviewer decide. A: it turns doubt into a negative that looks certain. C: absence treated as no hides the same problem. D: free text is not reliable for the downstream system to separate cases."
+   }
+  },
+  {
+   "num": 23,
+   "domain": 3,
+   "skill": "CI/CD Integration",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://code.claude.com/docs/en/headless",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "A equipe acrescentou ao `CLAUDE.md` do projeto 150 linhas com a escala de severidade e o formato de comentário do job de revisão, que roda `claude -p`. Desde então, nas sessões interativas de programação, o Claude passou a responder no formato de revisão. As regras precisam continuar versionadas e valendo no job. Qual é a melhor mudança?",
+    "options": [
+     "Manter as regras no CLAUDE.md sob o título Somente para CI e pedir que as sessões interativas ignorem essa seção",
+     "Mover as regras para o ~/.claude/CLAUDE.md do usuário do runner, que só as execuções do pipeline chegam a ler",
+     "Separar as regras em arquivos menores e importá-los no CLAUDE.md com @caminho, encurtando o arquivo principal",
+     "Mover as regras para uma skill do projeto que o job invoca pelo nome, deixando no CLAUDE.md o que vale sempre"
+    ],
+    "explanation": "Correta (D): o CLAUDE.md entra em todas as sessões; instruções de uma tarefa específica cabem em uma skill versionada, que o job aciona com /nome também no modo -p. A (A) mantém o texto no contexto de toda sessão e depende de o modelo ignorá-lo. A (B) tira as regras do controle de versão e depende do que estiver configurado em cada runner. A (C) não reduz nada: arquivos importados são carregados junto com o CLAUDE.md."
+   },
+   "en": {
+    "stem": "The team added to the project `CLAUDE.md` 150 lines with the severity scale and comment format of the review job, which runs `claude -p`. Since then, in interactive coding sessions, Claude started answering in the review format. The rules must remain versioned and keep applying in the job. What is the best change?",
+    "options": [
+     "Keep the rules in CLAUDE.md under a CI only heading and ask interactive sessions to ignore that whole section",
+     "Move the rules to the ~/.claude/CLAUDE.md of the runner user, which only the pipeline runs ever get to read",
+     "Split the rules into smaller files and import them into CLAUDE.md with @path, which shortens the main file",
+     "Move the rules to a project skill that the job invokes by name, leaving in CLAUDE.md only what always applies"
+    ],
+    "explanation": "Correct (D): CLAUDE.md enters every session; instructions for one specific task belong in a versioned skill, which the job triggers with /name in -p mode too. (A) keeps the text in every session's context and relies on the model ignoring it. (B) takes the rules out of version control and depends on how each runner is set up. (C) reduces nothing: imported files load together with CLAUDE.md."
+   }
+  },
+  {
+   "num": 24,
+   "domain": 3,
+   "skill": "Iterative Refinement",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um endpoint que o Claude gerou precisa responder em menos de 200 ms e leva segundos. O desenvolvedor pediu três vezes para \"deixar mais rápido\"; o Claude faz mudanças plausíveis e declara melhora, sem ninguém medir nada. Como conduzir a próxima rodada?",
+    "options": [
+     "Pedir pela quarta vez, explicando que o desempenho é crítico e que as tentativas anteriores não bastaram",
+     "Pedir que o Claude revise cada mudança e estime quanto tempo ela deve economizar antes de aplicá-la",
+     "Pedir que aplique de uma vez todas as otimizações conhecidas, como cache, índices e paralelismo",
+     "Entregar um script que mede o tempo com dados realistas, a meta e os testes, para iterar até passar"
+    ],
+    "explanation": "Correta (D): uma medição executável com meta dá um sinal de passa ou falha, e os testes garantem que o ganho não quebre o comportamento. A: mais ênfase não diz onde está o tempo nem quando parar. B: estimativa não é medição e repete a declaração de melhora sem evidência. C: mudar tudo sem medir adiciona complexidade e não mostra o que ajudou."
+   },
+   "en": {
+    "stem": "An endpoint Claude generated has to respond in under 200 ms and takes seconds. The developer has asked three times to \"make it faster\"; Claude makes plausible changes and reports an improvement, with nobody measuring anything. How should the next round be run?",
+    "options": [
+     "Ask a fourth time, explaining that performance is critical and that the earlier attempts were not enough",
+     "Ask Claude to review each change and estimate how much time it should save before actually applying it",
+     "Ask it to apply every well-known optimization at once, such as caching, indexes and parallelism",
+     "Provide a script that times it with realistic data, the target and the tests, to iterate until they pass"
+    ],
+    "explanation": "Correct (D): a runnable measurement with a target gives a pass or fail signal, and the tests make sure the gain does not break behavior. A: more emphasis says neither where the time goes nor when to stop. B: an estimate is not a measurement and repeats the claim of improvement without evidence. C: changing everything without measuring adds complexity and does not show what helped."
+   }
+  },
+  {
+   "num": 25,
+   "domain": 1,
+   "skill": "Agent SDK Hooks",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://code.claude.com/docs/en/agent-sdk/hooks",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Para proteger o módulo de pagamentos, um desenvolvedor registrou um hook PreToolUse com o matcher `src/payments/.*`, esperando barrar edições nessa pasta. O agente continua alterando arquivos ali, e o log mostra que o callback nunca é chamado. Qual é a correção?",
+    "options": [
+     "Casar o matcher com as ferramentas Edit e Write e testar o caminho do arquivo dentro do callback",
+     "Manter o matcher por caminho e registrar o mesmo callback também no evento PostToolUse das edições",
+     "Trocar o matcher por um padrão com o caminho absoluto da pasta, incluindo a raiz do repositório",
+     "Remover o hook e escrever no system prompt que arquivos de pagamentos não podem ser modificados"
+    ],
+    "explanation": "Correta (A): nos hooks de ferramenta o matcher é comparado ao nome da ferramenta, não aos argumentos; o filtro por caminho se faz no callback, em tool_input.file_path. B: o matcher continua sem casar com nome nenhum, e PostToolUse ainda agiria depois da escrita. C: um caminho absoluto continua sendo comparado ao nome da ferramenta e nunca casa. D: a instrução é probabilística e abre mão do bloqueio determinístico pretendido."
+   },
+   "en": {
+    "stem": "To protect the payments module, a developer registered a PreToolUse hook with the matcher `src/payments/.*`, expecting to block edits in that folder. The agent keeps changing files there, and the log shows the callback is never called. What is the fix?",
+    "options": [
+     "Match the Edit and Write tools in the matcher and test the file path inside the callback",
+     "Keep the path matcher and register the same callback on the PostToolUse event of the edits as well",
+     "Replace the matcher with a pattern holding the absolute path of the folder, including the repository root",
+     "Remove the hook and write in the system prompt that payment files are not allowed to be modified"
+    ],
+    "explanation": "Correct (A): for tool hooks the matcher is compared to the tool name, not to the arguments; path filtering is done in the callback, on tool_input.file_path. B: the matcher still matches no tool name, and PostToolUse would act after the write anyway. C: an absolute path is still compared to the tool name and never matches. D: the instruction is probabilistic and gives up the deterministic block that was intended."
+   }
+  },
+  {
+   "num": 26,
+   "domain": 3,
+   "skill": "CLAUDE.md Configuration",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "O `/memory` confirma que o CLAUDE.md do projeto, com 60 linhas, está carregado. Mesmo assim, o código gerado só às vezes respeita linhas como \"mantenha os arquivos organizados\" e \"teste suas mudanças\". Qual é a melhor mudança?",
+    "options": [
+     "Repetir as mesmas linhas no início e no fim do arquivo, em maiúsculas e marcadas como obrigatórias.",
+     "Mover as duas linhas para um arquivo separado e importá-lo no CLAUDE.md com a sintaxe @caminho.",
+     "Trocar as linhas vagas por instruções verificáveis, como a pasta de cada handler e o comando de teste a rodar.",
+     "Copiar as duas linhas para o ~/.claude/CLAUDE.md de cada desenvolvedor, para que tenham mais peso."
+    ],
+    "explanation": "Correta (C): quanto mais específica e verificável a instrução, mais consistente é a aderência: \"rode npm test antes do commit\" diz o que fazer, \"teste suas mudanças\" não. A: ênfase e repetição não esclarecem o que significa organizado ou testado. B: o import entra no contexto do mesmo jeito e o texto continua vago. D: o arquivo de usuário não é compartilhado por versionamento e não torna a instrução mais clara."
+   },
+   "en": {
+    "stem": "`/memory` confirms that the project CLAUDE.md, 60 lines long, is loaded. Even so, generated code only sometimes respects lines such as \"keep files organized\" and \"test your changes\". What is the best change?",
+    "options": [
+     "Repeat the same lines at the top and at the bottom of the file, in capital letters and marked as mandatory.",
+     "Move the two lines into a separate file and import that file into CLAUDE.md using the @path syntax.",
+     "Replace the vague lines with verifiable instructions, such as each handler's folder and the test command to run.",
+     "Copy the two lines into each developer's own ~/.claude/CLAUDE.md file, so that they carry more weight."
+    ],
+    "explanation": "Correct (C): the more specific and verifiable an instruction, the more consistently it is followed: \"run npm test before committing\" says what to do, \"test your changes\" does not. A: emphasis and repetition do not clarify what organized or tested means. B: the import enters context all the same and the text is still vague. D: the user file is not shared through version control and does not make the instruction any clearer."
+   }
+  },
+  {
+   "num": 27,
+   "domain": 3,
+   "skill": "CI/CD Integration",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://code.claude.com/docs/en/headless",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "O job usa `--output-format json` com `--json-schema`, cujo esquema tem um único campo de texto chamado `relatorio`. O script que publica comentários em linha precisa descobrir arquivo e linha dentro da prosa e erra com frequência. Qual é a melhor mudança?",
+    "options": [
+     "Manter o esquema e pedir no prompt que cada achado comece sempre com o caminho do arquivo seguido da linha.",
+     "Trocar a saída para stream-json, que entrega a resposta em eventos separados e mais simples de processar no script.",
+     "Definir no esquema uma lista de achados, cada um com os campos obrigatórios arquivo, linha, gravidade e descrição.",
+     "Fazer uma segunda chamada ao Claude que leia o relatório em prosa e informe os arquivos e linhas citados nele."
+    ],
+    "explanation": "Correta (C): o esquema deve expressar a estrutura de que o consumidor precisa; o script lê os campos direto de structured_output. A: segue dependendo de extrair dados de texto livre. B: stream-json muda o transporte, não a estrutura do conteúdo. D: acrescenta custo e outra etapa sujeita a erro para recuperar o que o esquema já poderia exigir."
+   },
+   "en": {
+    "stem": "The job uses `--output-format json` with `--json-schema`, whose schema has a single text field called `report`. The script that posts inline comments has to find file and line inside the prose and often gets it wrong. What is the best change?",
+    "options": [
+     "Keep the schema and ask in the prompt that every finding always start with the file path followed by the line.",
+     "Switch the output to stream-json, which delivers the response as separate events that the script handles more easily.",
+     "Define in the schema a list of findings, each with the required fields file, line, severity and description.",
+     "Make a second call to Claude that reads the prose report and returns the files and lines mentioned in it."
+    ],
+    "explanation": "Correct (C): the schema should express the structure the consumer needs; the script reads the fields straight from structured_output. A: still depends on extracting data from free text. B: stream-json changes the transport, not the structure of the content. D: adds cost and another error-prone step to recover what the schema could already require."
+   }
+  },
+  {
+   "num": 28,
+   "domain": 4,
+   "skill": "Validation, Retry and Feedback Loops",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Seu código extrai registros com a ferramenta record_data. Quando a validação rejeita um deles (por exemplo, data de vencimento anterior à de emissão), seu código reenvia exatamente a mesma requisição, até três vezes. Muitas vezes o mesmo erro volta nas três. A informação correta está no documento. Qual mudança tende a funcionar melhor?",
+    "options": [
+     "Continuar a conversa com a extração rejeitada e, no resultado da ferramenta, o erro específico apontado",
+     "Aumentar o limite para dez repetições idênticas, para elevar a chance de uma delas passar pela validação",
+     "Acrescentar ao system prompt, antes de cada repetição, um pedido genérico de mais atenção aos detalhes",
+     "Reenviar somente a mensagem de erro, sem o documento, para o modelo se concentrar em corrigir o registro"
+    ],
+    "explanation": "Correta (A): devolver a extração que falhou e o erro concreto, com o documento ainda no histórico, dá ao modelo o que corrigir. B: repetir sem informação nova tende a reproduzir o erro e multiplica o custo. C: um pedido genérico não diz o que falhou. D: sem o documento, o modelo não tem onde conferir o valor correto."
+   },
+   "en": {
+    "stem": "Your code extracts records with the record_data tool. When validation rejects one of them (for example, a due date earlier than the issue date), your code resends exactly the same request, up to three times. Often the same error comes back all three times. The correct information is in the document. Which change is likely to work best?",
+    "options": [
+     "Continue the conversation with the rejected extraction and return the specific error in the tool result",
+     "Raise the limit to ten identical repetitions, to increase the chance that one of them passes validation",
+     "Add to the system prompt, before each repetition, a generic request to pay more attention to the details",
+     "Resend only the error message, without the document, so the model can focus on fixing the record"
+    ],
+    "explanation": "Correct (A): returning the failed extraction and the concrete error, with the document still in the history, gives the model something to fix. B: repeating with no new information tends to reproduce the error and multiplies cost. C: a generic request does not say what failed. D: without the document, the model has nowhere to check the correct value."
+   }
+  },
+  {
+   "num": 29,
+   "domain": 2,
+   "skill": "Tool Interface Design",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "A ferramenta read_document faz o OCR de extratos e devolve todo o texto em uma única sequência, célula após célula. O agente extrai os lançamentos, mas com frequência atribui o valor de débito à coluna de crédito quando há células vazias. O OCR já detecta as tabelas. Qual é a melhor mudança?",
+    "options": [
+     "Pedir no system prompt que o agente releia o texto com atenção e deduza a coluna de cada valor lançado",
+     "Devolver as tabelas com linhas e colunas preservadas, cada valor sob seu cabeçalho e as vazias marcadas",
+     "Chamar read_document duas vezes por extrato e aceitar somente os lançamentos iguais nas duas leituras",
+     "Acrescentar ao resultado uma lista separada com todos os valores numéricos encontrados em cada página"
+    ],
+    "explanation": "Correta (B): o formato da resposta da ferramenta determina o que o modelo consegue entender; a estrutura que o OCR já conhece deve chegar ao agente. A: a informação de coluna foi perdida e não pode ser deduzida com segurança. C: a mesma saída sem estrutura induz o mesmo erro. D: a lista solta afasta ainda mais cada valor de sua coluna."
+   },
+   "en": {
+    "stem": "The read_document tool runs OCR on bank statements and returns all the text as a single sequence, cell after cell. The agent extracts the entries but often assigns a debit amount to the credit column when there are empty cells. The OCR already detects the tables. What is the best change?",
+    "options": [
+     "Ask in the system prompt for the agent to reread the text carefully and deduce the column of each amount",
+     "Return the tables with rows and columns preserved, each value under its header and empty cells marked",
+     "Call read_document twice for each statement and accept only the entries that match in both readings",
+     "Append to the result a separate list with all the numeric values that were found on every page"
+    ],
+    "explanation": "Correct (B): the shape of a tool response determines what the model can understand; the structure the OCR already knows should reach the agent. A: column information was lost and cannot be reliably deduced. C: the same unstructured output induces the same error. D: a loose list separates each value even further from its column."
+   }
+  },
+  {
+   "num": 30,
+   "domain": 3,
+   "skill": "CI/CD Integration",
+   "difficulty": "easy",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://code.claude.com/docs/en/headless",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um job de CI roda `claude -p` para revisar cada pull request. A liderança pede que o custo de cada execução seja registrado junto ao número do PR, sem depender de consulta manual a painéis. Qual é a melhor forma?",
+    "options": [
+     "Pedir no prompt que o Claude termine a resposta informando quanto a execução custou, e extrair depois esse valor do texto final.",
+     "Definir --max-budget-usd na chamada e registrar esse valor configurado como sendo o custo de cada execução.",
+     "Usar --output-format json e gravar, com o número do PR, o campo total_cost_usd que já vem na resposta da própria execução.",
+     "Contar as linhas do diff de cada PR e estimar o custo por uma média calculada a partir do mês anterior."
+    ],
+    "explanation": "Correta (C): com saída json, a resposta traz total_cost_usd (uma estimativa do lado do cliente) e o detalhamento por modelo, que o script lê e associa ao PR. A: o modelo não mede o próprio custo; o número no texto não é confiável. B: o limite é um teto, não o valor gasto. D: tamanho do diff não determina o consumo, pois leituras de arquivos e turnos variam."
+   },
+   "en": {
+    "stem": "A CI job runs `claude -p` to review each pull request. Leadership wants the cost of every run recorded next to the PR number, without anyone checking dashboards by hand. What is the best way?",
+    "options": [
+     "Ask in the prompt for Claude to end its answer stating how much the run cost, and then parse that value out of the final text.",
+     "Set --max-budget-usd on the call and record that configured value as if it were the actual cost of each run.",
+     "Use --output-format json and store, with the PR number, the total_cost_usd field that the run itself returns in its response.",
+     "Count the changed lines in each PR diff and estimate the cost from an average computed over the previous month."
+    ],
+    "explanation": "Correct (C): with json output the response carries total_cost_usd (a client-side estimate) and a per-model breakdown, which the script reads and ties to the PR. A: the model does not meter its own cost; a number in prose is unreliable. B: the budget is a ceiling, not what was spent. D: diff size does not determine usage, since file reads and turns vary."
+   }
+  },
+  {
+   "num": 31,
+   "domain": 3,
+   "skill": "Slash Commands and Skills",
+   "difficulty": "easy",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://code.claude.com/docs/en/skills",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Seu time versionou a skill `/gerar-componente`. Os desenvolvedores digitam, por exemplo, `/gerar-componente UserCard`, e o nome informado precisa aparecer em passos específicos do `SKILL.md`: o nome do arquivo, o do teste e o da exportação. Como fazer isso?",
+    "options": [
+     "Criar no repositório uma skill para cada componente previsto, com o nome dele já escrito nos passos",
+     "Escrever $ARGUMENTS nesses passos, para ser substituído pelo texto digitado depois do nome da skill",
+     "Declarar argument-hint no frontmatter, para que o valor seja inserido sozinho em cada um dos passos",
+     "Listar no CLAUDE.md os nomes dos componentes, para o Claude escolher o certo em cada um dos passos"
+    ],
+    "explanation": "Correta (B): $ARGUMENTS no corpo da skill é substituído pelos argumentos da invocação, no ponto exato em que for escrito. A: uma skill por componente não escala e duplica as instruções. C: argument-hint só mostra no autocompletar o que se espera; não substitui nada no corpo. D: o CLAUDE.md não recebe o argumento digitado e o Claude teria de adivinhar o nome."
+   },
+   "en": {
+    "stem": "Your team committed the `/gerar-componente` skill. Developers type, for example, `/gerar-componente UserCard`, and the name they give must appear in specific steps of `SKILL.md`: the file name, the test name and the export name. How do you do this?",
+    "options": [
+     "Create in the repository one skill for each expected component, with its name already written in the steps",
+     "Write $ARGUMENTS in those steps, so it is replaced by the text typed after the name of the skill",
+     "Declare argument-hint in the frontmatter, so that the value is inserted automatically into each step",
+     "List the component names in CLAUDE.md, so that Claude picks the right one for each of the steps"
+    ],
+    "explanation": "Correct (B): $ARGUMENTS in the skill body is replaced by the invocation arguments, exactly where it is written. A: one skill per component does not scale and duplicates the instructions. C: argument-hint only shows in autocomplete what is expected; it substitutes nothing in the body. D: CLAUDE.md does not receive the typed argument, and Claude would have to guess the name."
+   }
+  },
+  {
+   "num": 32,
+   "domain": 2,
+   "skill": "Tool Interface Design",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "A ferramenta `find_symbol` do seu servidor MCP devolve, para cada ocorrência, IDs internos, hashes e metadados do índice. Na maioria das consultas o agente só precisa de nomes e locais, mas às vezes usa os IDs para chamar `get_references`. Qual desenho atende aos dois casos?",
+    "options": [
+     "Remover os IDs e metadados de toda resposta, deixando apenas o nome e o local de cada ocorrência",
+     "Manter a resposta completa e instruir o agente no system prompt a ignorar os campos que não usar",
+     "Um parâmetro de formato de resposta, conciso por padrão e detalhado quando o agente pedir os IDs",
+     "Criar um hook que apague os metadados de toda resposta da ferramenta antes de o modelo recebê-la"
+    ],
+    "explanation": "Correta (C): um enum de formato deixa o agente pedir o nível de detalhe de cada tarefa: economiza contexto no caso comum e mantém os IDs quando há chamada seguinte. A: sem IDs, o agente não consegue chamar get_references. B: os campos já ocuparam o contexto, mesmo que sejam ignorados. D: apagar sempre também elimina os IDs necessários nos casos de continuação."
+   },
+   "en": {
+    "stem": "The `find_symbol` tool of your MCP server returns, for each occurrence, internal IDs, hashes and index metadata. In most lookups the agent only needs names and locations, but sometimes it uses the IDs to call `get_references`. Which design serves both cases?",
+    "options": [
+     "Remove the IDs and metadata from every response, leaving only the name and location of each occurrence",
+     "Keep the full response and instruct the agent in the system prompt to ignore the fields it does not use",
+     "A response format parameter, concise by default and detailed when the agent asks for it to get the IDs",
+     "Create a hook that erases the metadata from every response of the tool before the model receives it"
+    ],
+    "explanation": "Correct (C): a format enum lets the agent ask for the level of detail each task needs: it saves context in the common case and keeps the IDs when a follow-up call exists. A: without IDs, the agent cannot call get_references. B: the fields have already taken up context, even if ignored. D: always erasing also removes the IDs needed when there is a follow-up."
+   }
+  },
+  {
+   "num": 33,
+   "domain": 2,
+   "skill": "Structured MCP Error Responses",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um servidor MCP usado no CI consulta a cobertura de testes por branch. Quando o nome do branch vem em formato inválido, ele responde com um erro de protocolo JSON-RPC. Nos logs, o host repassa ao modelo apenas uma falha genérica, e o agente desiste da análise de cobertura. Qual é a melhor correção no servidor?",
+    "options": [
+     "Manter o erro de protocolo e incluir no system prompt do job a lista de formatos de branch que o servidor aceita.",
+     "Responder com sucesso e cobertura zero para o branch inválido, deixando que o agente perceba o valor estranho.",
+     "Manter o erro de protocolo, mas repetir a chamada dentro do servidor algumas vezes antes de devolvê-lo ao host.",
+     "Devolver um resultado da ferramenta com isError true, explicando o que está inválido e qual formato é aceito."
+    ],
+    "explanation": "Correta (D): validação de entrada deve voltar como erro de execução da ferramenta, com retorno acionável que o modelo pode usar para se corrigir; erros de protocolo ficam para ferramenta desconhecida ou requisição malformada. A: o prompt não corrige o canal de erro e a mensagem continua opaca. B: transforma falha em dado falso. C: repetir a mesma entrada inválida não muda o resultado."
+   },
+   "en": {
+    "stem": "An MCP server used in CI queries test coverage by branch. When the branch name is in an invalid format, it answers with a JSON-RPC protocol error. The logs show the host passes the model only a generic failure, and the agent gives up on the coverage analysis. What is the best fix in the server?",
+    "options": [
+     "Keep the protocol error and add to the job's system prompt the list of branch name formats the server accepts.",
+     "Answer with success and zero coverage for the invalid branch, letting the agent notice that the value looks odd.",
+     "Keep the protocol error, but retry the call inside the server a few times before returning it to the host.",
+     "Return a tool result with isError true, explaining what is invalid and which branch name format is accepted."
+    ],
+    "explanation": "Correct (D): input validation should come back as a tool execution error, with actionable feedback the model can use to self-correct; protocol errors are for unknown tools or malformed requests. A: the prompt does not fix the error channel and the message stays opaque. B: turns a failure into false data. C: retrying the same invalid input does not change the outcome."
+   }
+  },
+  {
+   "num": 34,
+   "domain": 5,
+   "skill": "Escalation and Ambiguity Resolution",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://code.claude.com/docs/en/agent-sdk/user-input",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um engenheiro pede ao seu agente: \"remova a função legada `validateUser`\". A busca encontra duas funções com esse nome, em módulos diferentes, ambas com chamadores, e nada no pedido ou no repositório indica qual é a legada. A sessão é interativa. O que o agente deve fazer?",
+    "options": [
+     "Remover a função com menos chamadores, por ser a mais provável de estar em desuso, e avisar no resumo final",
+     "Mostrar as duas, com caminho e chamadores, e perguntar ao engenheiro qual deve ser removida antes de editar",
+     "Remover as duas e ajustar os chamadores de ambas, já que o nome informado pelo engenheiro vale para as duas",
+     "Remover a função modificada há mais tempo, por ser a candidata natural a código legado, e seguir a tarefa"
+    ],
+    "explanation": "Correta (B): há duas correspondências plausíveis e a ação é destrutiva; apresentar a evidência e pedir a identificação é melhor que escolher por heurística. A (A) usa a contagem de chamadores como palpite: poucos usos não significam legado. A (C) amplia o pedido e pode apagar código em uso. A (D) também adivinha, pois um código estável e antigo pode ser essencial."
+   },
+   "en": {
+    "stem": "An engineer asks your agent: \"remove the legacy `validateUser` function\". The search finds two functions with that name, in different modules, both with callers, and nothing in the request or the repository indicates which one is legacy. The session is interactive. What should the agent do?",
+    "options": [
+     "Remove the function with fewer callers, as it is the more likely to be falling out of use, and say so in the summary",
+     "Show both, with path and callers, and ask the engineer which one should be removed before editing",
+     "Remove both and adjust the callers of each, since the name given by the engineer applies to both of them",
+     "Remove the function modified longest ago, as the natural candidate for legacy code, and carry on with the task"
+    ],
+    "explanation": "Correct (B): there are two plausible matches and the action is destructive; presenting the evidence and asking for identification beats choosing by heuristic. (A) uses caller count as a guess: few uses do not mean legacy. (C) widens the request and may delete code in use. (D) guesses too, since old, stable code may be essential."
+   }
+  },
+  {
+   "num": 35,
+   "domain": 1,
+   "skill": "Task Decomposition",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Seu time quer padronizar dois trabalhos no Claude Code. Criar um endpoint CRUD exige sempre as mesmas etapas: contrato, handler, testes e documentação. Já investigar uma falha intermitente em produção depende do que cada pista revela. Como decompor os dois?",
+    "options": [
+     "A mesma sequência fixa de etapas para os dois, para que qualquer pessoa do time obtenha um processo previsível",
+     "Investigação adaptativa para os dois, para que o Claude escolha em cada caso quais etapas do processo executar",
+     "Sequência fixa de etapas para o endpoint e investigação adaptativa, guiada pelos achados, para a falha",
+     "Um único prompt para cada trabalho, sem etapas definidas, para que o Claude mantenha todo o contexto reunido"
+    ],
+    "explanation": "Correta (C): a decomposição fixa serve a tarefas com subtarefas conhecidas; quando os passos dependem das descobertas, o plano precisa se ajustar. A: um roteiro fixo para a falha prende a investigação a passos que podem não ter relação com a causa. B: no endpoint, as etapas são conhecidas; deixá-las em aberto perde previsibilidade e pode pular testes ou documentação. D: sem etapas, não há garantia de que o endpoint passe por todas nem pontos para conferir o resultado."
+   },
+   "en": {
+    "stem": "Your team wants to standardize two kinds of work in Claude Code. Creating a CRUD endpoint always takes the same steps: contract, handler, tests and documentation. Investigating an intermittent production failure, however, depends on what each clue reveals. How should both be decomposed?",
+    "options": [
+     "The same fixed sequence of steps for both, so that anyone on the team gets a predictable process every time",
+     "An adaptive investigation for both, so that Claude chooses in each case which steps of the process to run",
+     "A fixed sequence of steps for the endpoint and an adaptive, findings-driven investigation for the failure",
+     "A single prompt for each kind of work, with no defined steps, so that Claude keeps all the context together"
+    ],
+    "explanation": "Correct (C): fixed decomposition suits tasks whose subtasks are known; when the steps depend on discoveries, the plan has to adjust. A: a fixed script ties the investigation to steps that may have nothing to do with the cause. B: for the endpoint the steps are known; leaving them open loses predictability and may skip tests or documentation. D: without steps, nothing guarantees the endpoint goes through all of them or offers points to check the result."
+   }
+  },
+  {
+   "num": 36,
+   "domain": 3,
+   "skill": "CLAUDE.md Configuration",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Em um repositório de extratores, o time pôs em uma skill convenções que valem para todo código: valores em centavos, datas ISO e nunca registrar CPF em log. No Claude Code, o código novo só às vezes segue essas regras, e o log mostra que nesses casos a skill não foi carregada. Qual é a melhor mudança?",
+    "options": [
+     "Levar as convenções para o CLAUDE.md do projeto, que é carregado em todas as sessões do repositório",
+     "Ampliar a description da skill com mais palavras-chave, para o Claude a escolher em mais situações",
+     "Adicionar disable-model-invocation: true à skill e pedir que cada desenvolvedor a digite ao começar",
+     "Adicionar context: fork à skill, para que as convenções sejam aplicadas em um contexto separado"
+    ],
+    "explanation": "Correta (A): regras universais, que devem valer sempre, pertencem ao CLAUDE.md, carregado em toda sessão; skills servem a material usado sob demanda. B: o carregamento continua dependendo de o modelo julgar a skill relevante. C: passa a depender de cada pessoa lembrar do comando. D: o fork isola a execução e não leva as regras para a conversa em que o código é escrito."
+   },
+   "en": {
+    "stem": "In a repository of extractors, the team put into a skill conventions that apply to all code: amounts in cents, ISO dates and never logging tax IDs. In Claude Code, new code follows these rules only sometimes, and the log shows that in those cases the skill was not loaded. What is the best change?",
+    "options": [
+     "Move the conventions into the project CLAUDE.md, which is loaded in every session in the repository",
+     "Expand the skill's description with more keywords, so that Claude picks it in more situations",
+     "Add disable-model-invocation: true to the skill and ask each developer to type it when starting",
+     "Add context: fork to the skill, so that the conventions are applied in a separate context"
+    ],
+    "explanation": "Correct (A): universal rules that must always apply belong in CLAUDE.md, loaded in every session; skills are for material used on demand. B: loading still depends on the model judging the skill relevant. C: it now depends on each person remembering the command. D: a fork isolates execution and does not bring the rules into the conversation where code is written."
+   }
+  },
+  {
+   "num": 37,
+   "domain": 1,
+   "skill": "Workflow Enforcement and Handoff",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um job roda `claude -p` para gerar uma migração de banco e aplicá-la no ambiente compartilhado. A política exige que uma DBA aprove o script antes da aplicação. O prompt manda aguardar a aprovação, mas não há ninguém na sessão, e uma migração já foi aplicada sem revisão. Qual é o melhor desenho?",
+    "options": [
+     "Dividir em etapas: o Claude só gera o script e o pipeline o aplica após a aprovação registrada da DBA",
+     "Reforçar no prompt que a aplicação é proibida sem um sim explícito da DBA escrito na própria conversa",
+     "Pedir ao Claude que publique o script no pull request e o aplique se não houver objeção em uma hora",
+     "Fazer uma segunda instância do Claude revisar o script no lugar da DBA e liberar a aplicação se aprovar"
+    ],
+    "explanation": "Correta (A): um passo obrigatório precisa ser imposto pelo pipeline; separando geração e aplicação, a segunda etapa só roda com a aprovação e usa o script exato que foi revisado. A (B) continua sendo orientação em uma sessão sem ninguém para responder. A (C) transforma silêncio em consentimento. A (D) troca a aprovação exigida pela política por outro julgamento do modelo."
+   },
+   "en": {
+    "stem": "A job runs `claude -p` to generate a database migration and apply it to the shared environment. Policy requires a DBA to approve the script before it is applied. The prompt says to wait for approval, but nobody is in the session, and one migration has already been applied without review. What is the best design?",
+    "options": [
+     "Split into stages: Claude only generates the script and the pipeline applies it after the DBA's recorded approval",
+     "Stress in the prompt that applying is forbidden without an explicit yes from the DBA written in the conversation",
+     "Ask Claude to post the script on the pull request and apply it if no objection appears within one hour of that",
+     "Have a second Claude instance review the script in place of the DBA and release the application if it approves"
+    ],
+    "explanation": "Correct (A): a mandatory step must be enforced by the pipeline; with generation and application separated, the second stage only runs with the approval and uses the exact script that was reviewed. (B) is still guidance in a session with nobody to answer. (C) turns silence into consent. (D) replaces the approval the policy requires with another model judgment."
+   }
+  },
+  {
+   "num": 38,
+   "domain": 4,
+   "skill": "Explicit Criteria",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Seu time pediu ao Claude Code que \"documente bem\" um módulo de cobrança. Saíram docstrings longas que repetem o nome e os parâmetros das funções, mas não dizem que valores são em centavos nem que certas chamadas gravam no banco. Qual instrução tende a funcionar melhor?",
+    "options": [
+     "Pedir docstrings mais detalhadas e completas, com pelo menos cinco linhas em cada função pública ou privada do módulo.",
+     "Pedir que o Claude pense com mais cuidado e produza uma documentação de alta qualidade, digna de um engenheiro sênior.",
+     "Pedir que não repita o nome das funções nem os parâmetros, sem indicar o que deve aparecer no lugar desse texto.",
+     "Pedir o que a assinatura não revela, como unidades, efeitos colaterais e erros, e por que isso importa a quem chama."
+    ],
+    "explanation": "Correta (D): critérios explícitos sobre o que documentar, com o motivo, orientam o conteúdo para o que o leitor não deduz da assinatura. A: exigir tamanho mínimo aumenta a redundância, não a informação. B: apelos genéricos à qualidade não dizem o que incluir. C: só proibir deixa em aberto o que escrever; é melhor dizer o que fazer."
+   },
+   "en": {
+    "stem": "Your team asked Claude Code to \"document well\" a billing module. It produced long docstrings that repeat function and parameter names but never say that amounts are in cents or that certain calls write to the database. Which instruction is likely to work best?",
+    "options": [
+     "Ask for more detailed and complete docstrings, with at least five lines on every public or private function in the module.",
+     "Ask Claude to think more carefully and to produce high-quality documentation worthy of a senior engineer.",
+     "Ask it not to repeat function names or parameters, without saying what should appear in place of that text.",
+     "Ask for what the signature does not reveal, such as units, side effects and errors, and why callers need it."
+    ],
+    "explanation": "Correct (D): explicit criteria about what to document, with the reason, steer the content toward what a reader cannot infer from the signature. A: a minimum length increases redundancy, not information. B: generic appeals to quality do not say what to include. C: a bare prohibition leaves open what to write; it is better to say what to do."
+   }
+  },
+  {
+   "num": 39,
+   "domain": 4,
+   "skill": "Few-Shot Prompting",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Na extração de receitas de cozinha industrial, medidas como \"um fio de óleo\", \"2 a 3 xícaras\" ou \"sal a gosto\" são convertidas em números precisos e inventados. O prompt já diz \"não invente quantidades\" e o campo numérico aceita null. Qual é a melhor próxima mudança?",
+    "options": [
+     "Repetir a proibição em maiúsculas no início e no fim do prompt, avisando que inventar quantidade é erro grave",
+     "Incluir exemplos variados de medidas informais, mostrando o que vai no número, no texto original e o porquê",
+     "Tornar o campo numérico obrigatório, para que o modelo sempre escolha o valor mais provável de cada medida",
+     "Incluir vários exemplos com medidas exatas em gramas e mililitros, para mostrar o padrão de saída esperado"
+    ],
+    "explanation": "Correta (B): exemplos dirigidos aos casos ambíguos, com o raciocínio, mostram o julgamento esperado e ajudam a generalizar a medidas novas. A: repetir a mesma regra não mostra como tratar uma faixa ou um \"a gosto\". C: obrigar um número aumenta a invenção. D: exemplos só de casos fáceis não ensinam o caso que falha."
+   },
+   "en": {
+    "stem": "In extracting industrial kitchen recipes, measures such as \"a drizzle of oil\", \"2 to 3 cups\" or \"salt to taste\" are turned into precise, made-up numbers. The prompt already says \"do not invent quantities\" and the numeric field accepts null. What is the best next change?",
+    "options": [
+     "Repeat the prohibition in capitals at the start and end of the prompt, warning that inventing is a serious error",
+     "Include varied examples of informal measures, showing what goes in the number, in the original text and why",
+     "Make the numeric field required, so that the model always picks the most likely value for each measure",
+     "Include several examples with exact measures in grams and milliliters, to show the expected output pattern"
+    ],
+    "explanation": "Correct (B): examples aimed at the ambiguous cases, with reasoning, show the expected judgment and help generalize to new measures. A: repeating the same rule does not show how to handle a range or \"to taste\". C: forcing a number increases invention. D: examples of easy cases only do not teach the failing case."
+   }
+  },
+  {
+   "num": 40,
+   "domain": 1,
+   "skill": "Coordinator-Subagent Orchestration",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "No seu agente de análise de sistemas legados, três subagentes rodam em paralelo e trocam informações gravando e lendo um arquivo de notas compartilhado. Em algumas execuções, um deles se baseia em uma anotação incompleta de outro, o coordenador não percebe falhas e ninguém consegue reconstruir de onde veio uma conclusão. Qual redesenho é o mais adequado?",
+    "options": [
+     "Fazer cada subagente reler o arquivo de notas antes de cada chamada de ferramenta, para ter sempre a versão atual",
+     "Passar a executar os três em sequência, mantendo o arquivo compartilhado como único canal de comunicação",
+     "Dar a todos os subagentes o mesmo system prompt, para que interpretem as anotações uns dos outros do mesmo jeito",
+     "Fazer cada um devolver o resultado ao coordenador, que valida, trata falhas e repassa o que os outros precisam"
+    ],
+    "explanation": "Correta (D): no padrão hub-and-spoke a comunicação passa pelo coordenador, o que dá observabilidade, tratamento uniforme de erros e controle sobre o que cada subagente recebe. A (A) aumenta o número de leituras sem garantir que a nota esteja completa. A (B) sacrifica o paralelismo e mantém o canal sem controle nem tratamento de falhas. A (C) padroniza a interpretação, mas não resolve dados parciais nem a falta de rastreio."
+   },
+   "en": {
+    "stem": "In your legacy system analysis agent, three subagents run in parallel and exchange information by writing to and reading a shared notes file. In some runs, one of them relies on another's incomplete note, the coordinator does not notice failures, and nobody can reconstruct where a conclusion came from. Which redesign is most appropriate?",
+    "options": [
+     "Have each subagent reread the whole notes file before every single tool call, so it always has the current version",
+     "Run the three in sequence from now on, keeping the shared file as the only communication channel",
+     "Give all subagents the same system prompt, so that they interpret each other's notes in the same way",
+     "Have each one return its result to the coordinator, which validates, handles failures and relays what others need"
+    ],
+    "explanation": "Correct (D): in the hub-and-spoke pattern communication goes through the coordinator, which gives observability, consistent error handling and control over what each subagent receives. (A) adds reads without ensuring the note is complete. (B) gives up parallelism and keeps the channel without control or failure handling. (C) standardizes interpretation but fixes neither partial data nor the lack of traceability."
+   }
+  },
+  {
+   "num": 41,
+   "domain": 2,
+   "skill": "Tool Interface Design",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Seu agente usa uma ferramenta MCP própria, `run_analyzer`, que recebe o caminho de um arquivo. Depois de navegar para subpastas com `cd`, o agente frequentemente passa caminhos relativos, e o servidor, que resolve a partir da raiz, analisa o arquivo errado ou não o encontra. Qual mudança na ferramenta ataca melhor o problema?",
+    "options": [
+     "Exigir caminho absoluto no parâmetro, dizer isso na descrição e recusar caminhos relativos com um erro claro",
+     "Fazer o servidor procurar no repositório um arquivo com o mesmo nome e analisar o primeiro que for encontrado",
+     "Acrescentar ao system prompt um lembrete para o agente voltar à raiz do repositório antes de usar a ferramenta",
+     "Devolver em cada resposta a lista de arquivos da raiz, para o agente conferir se escolheu o caminho certo"
+    ],
+    "explanation": "Correta (A): mudar o argumento para tornar o erro difícil (poka-yoke), exigindo caminhos absolutos, elimina a ambiguidade na própria interface. A (B) adivinha o arquivo e pode analisar um homônimo sem avisar. A (C) depende de o modelo lembrar e não muda a interface ambígua. A (D) gasta contexto e só ajuda a perceber o erro depois."
+   },
+   "en": {
+    "stem": "Your agent uses a custom MCP tool, `run_analyzer`, that takes a file path. After moving into subfolders with `cd`, the agent often passes relative paths, and the server, which resolves them from the root, analyzes the wrong file or cannot find it. Which change to the tool best addresses the problem?",
+    "options": [
+     "Require an absolute path in the parameter, say so in the description and reject relative paths with a clear error",
+     "Have the server search the repository for a file with the same name and analyze the first one that is found",
+     "Add to the system prompt a reminder for the agent to go back to the repository root before it uses the tool",
+     "Return in every response the list of files at the root, so the agent can check whether it chose the right path"
+    ],
+    "explanation": "Correct (A): changing the argument so the mistake is hard to make (poka-yoke), by requiring absolute paths, removes the ambiguity in the interface itself. (B) guesses the file and may silently analyze a namesake. (C) relies on the model remembering and leaves the interface ambiguous. (D) spends context and only helps notice the error afterwards."
+   }
+  },
+  {
+   "num": 42,
+   "domain": 5,
+   "skill": "Human Review and Confidence Calibration",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Registros com confiança por campo acima de um corte, calibrado há seis meses em um conjunto rotulado, são aprovados sem revisão. A equipe vai trocar de modelo e começar a receber documentos de um novo país. O novo modelo declara confianças ainda mais altas. O que fazer?",
+    "options": [
+     "Manter o corte atual, pois confianças mais altas mostram que o novo modelo erra menos que o anterior",
+     "Elevar o corte na mesma proporção em que a confiança média subiu, preservando o volume de revisão atual",
+     "Eliminar o corte e aprovar tudo que passar pela validação de esquema, já que o modelo novo é superior",
+     "Rotular amostras atuais, incluindo o novo país, e recalibrar os cortes antes de liberar sem revisão"
+    ],
+    "explanation": "Correta (D): o corte vale para o modelo e a população em que foi calibrado; mudando os dois, é preciso medir de novo a relação entre confiança e acerto. A: confiança declarada maior não prova acurácia maior. B: ajustar pela média preserva a fila, não a taxa de erro. C: o esquema valida o formato, não a correção dos valores."
+   },
+   "en": {
+    "stem": "Records with per-field confidence above a threshold, calibrated six months ago on a labeled set, are approved without review. The team is about to switch models and start receiving documents from a new country. The new model reports even higher confidence. What should you do?",
+    "options": [
+     "Keep the current threshold, since higher confidence shows that the new model errs less than the previous one",
+     "Raise the threshold by the same proportion as the average confidence rose, keeping review volume unchanged",
+     "Drop the threshold and approve everything that passes schema validation, since the new model is superior",
+     "Label current samples, including the new country, and recalibrate thresholds before releasing unreviewed"
+    ],
+    "explanation": "Correct (D): a threshold holds for the model and population it was calibrated on; when both change, the relation between confidence and accuracy must be measured again. A: higher reported confidence does not prove higher accuracy. B: adjusting by the average preserves the queue, not the error rate. C: a schema validates format, not the correctness of values."
+   }
+  },
+  {
+   "num": 43,
+   "domain": 4,
+   "skill": "Multi-Instance and Multi-Pass Review",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://code.claude.com/docs/en/code-review",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "O pipeline passa cada achado do revisor a uma segunda instância, que só recebe o achado e tem acesso ao repositório. A pergunta feita a ela é se o problema é plausível. Ela confirma quase tudo, inclusive falhas que um guarda em outro arquivo impede. Qual é a melhor mudança?",
+    "options": [
+     "Executar três verificadores com a mesma pergunta e publicar apenas o achado que a maioria deles confirmar",
+     "Entregar ao verificador o raciocínio do primeiro revisor, para que ele entenda por que o achado foi feito",
+     "Pedir ao verificador uma nota de plausibilidade de 0 a 100 e publicar somente o que ficar acima de um corte",
+     "Pedir que ele tente refutar o achado e só confirme ao mostrar no código o caminho que leva de fato à falha"
+    ],
+    "explanation": "Correta (D): o problema está no critério: quase tudo é plausível. Exigir a tentativa de refutação e a demonstração do caminho até a falha obriga a procurar o que a impede, como o guarda em outro arquivo. A (A) repete três vezes a mesma pergunta frouxa. A (B) ancora o verificador no raciocínio que deveria testar. A (C) transforma a mesma impressão de plausibilidade em um número não calibrado."
+   },
+   "en": {
+    "stem": "The pipeline hands each reviewer finding to a second instance, which receives only the finding and has access to the repository. The question put to it is whether the problem is plausible. It confirms nearly everything, including failures that a guard in another file prevents. What is the best change?",
+    "options": [
+     "Run three verifiers with the same question and post only the findings that the majority of them confirm",
+     "Give the verifier the first reviewer's reasoning, so that it understands why the finding was raised at all",
+     "Ask the verifier for a plausibility score from 0 to 100 and post only what lands above a chosen threshold",
+     "Ask it to try to refute the finding and to confirm only by showing in the code the path that hits the failure"
+    ],
+    "explanation": "Correct (D): the problem is the criterion: almost anything is plausible. Requiring an attempt to refute and a demonstrated path to the failure forces a search for what prevents it, such as the guard in another file. (A) repeats the same loose question three times. (B) anchors the verifier on the reasoning it should be testing. (C) turns the same impression of plausibility into an uncalibrated number."
+   }
+  },
+  {
+   "num": 44,
+   "domain": 2,
+   "skill": "MCP Server Integration",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://code.claude.com/docs/en/mcp",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "O time versionou em `.mcp.json` um servidor MCP que consulta o esquema do banco, usado na geração de código. Um novo integrante abre o projeto, mas o Claude não tem as ferramentas; `claude mcp list` mostra o servidor como \"Pending approval\". O que ele deve fazer?",
+    "options": [
+     "Copiar a definição do servidor para o escopo de usuário e apagar o .mcp.json versionado no repositório.",
+     "Citar as ferramentas do servidor no CLAUDE.md do projeto, para que o Claude saiba que pode usá-las.",
+     "Abrir o claude de forma interativa na pasta do projeto e aprovar o servidor quando a ferramenta perguntar.",
+     "Reinstalar o Claude Code e clonar o repositório de novo, para que o servidor seja registrado outra vez."
+    ],
+    "explanation": "Correta (C): servidores de escopo de projeto exigem aprovação de cada pessoa na sessão interativa antes de serem usados; o status indica que ela ainda não foi dada. A: apagar o arquivo versionado tira o servidor dos colegas e não é necessário. B: o CLAUDE.md orienta o modelo, mas não aprova nem conecta servidores. D: reinstalar não concede a aprovação que está pendente."
+   },
+   "en": {
+    "stem": "The team committed in `.mcp.json` an MCP server that queries the database schema and is used during code generation. A new member opens the project, but Claude lacks its tools; `claude mcp list` shows the server as \"Pending approval\". What should they do?",
+    "options": [
+     "Copy the server definition into the user scope and then delete the committed .mcp.json from the repository.",
+     "Name the server's tools in the project CLAUDE.md, so that Claude knows it is allowed to use them.",
+     "Start claude in interactive mode from the project folder and approve the server when it prompts for it.",
+     "Reinstall Claude Code and clone the repository again, so that the server gets registered once more."
+    ],
+    "explanation": "Correct (C): project-scoped servers need each person's approval in an interactive session before use; the status shows it has not been given yet. A: deleting the committed file removes the server from teammates and is unnecessary. B: CLAUDE.md guides the model but neither approves nor connects servers. D: reinstalling does not grant the approval that is pending."
+   }
+  },
+  {
+   "num": 45,
+   "domain": 2,
+   "skill": "Structured MCP Error Responses",
+   "difficulty": "easy",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Quando o serviço de análise estática falha, a ferramenta MCP do seu pipeline devolve ao agente o stack trace completo, com centenas de linhas. O contexto enche e o agente não sabe se deve tentar de novo. O que a ferramenta deveria devolver?",
+    "options": [
+     "As vinte primeiras linhas do stack trace com isError true, pois o começo costuma indicar onde o problema surgiu.",
+     "Uma resposta de sucesso com a lista de achados vazia, registrando o stack trace somente no log do próprio servidor.",
+     "O stack trace completo com isError true, junto de uma instrução no prompt para o agente ignorar o que não entender.",
+     "Um erro curto com isError true: o que falhou, se cabe repetir e o que fazer agora, com o trace no log do servidor."
+    ],
+    "explanation": "Correta (D): o agente precisa de informação acionável e enxuta; o detalhe de depuração vai para o log do servidor. A: cortar o trace ainda não diz se cabe repetir nem o que fazer. B: esconde a falha e faz parecer que o código está limpo. C: mantém o custo de contexto e não orienta a recuperação."
+   },
+   "en": {
+    "stem": "When the static analysis service fails, the MCP tool in your pipeline returns the full stack trace, hundreds of lines long, to the agent. Context fills up and the agent cannot tell whether to retry. What should the tool return instead?",
+    "options": [
+     "The first twenty lines of the stack trace with isError true, since the beginning usually shows where the problem arose.",
+     "A success response with an empty list of findings, recording the stack trace only in the server's own log.",
+     "The complete stack trace with isError true, plus a prompt instruction for the agent to ignore what it cannot interpret.",
+     "A short error with isError true: what failed, whether to retry and what to do, with the trace in the server log."
+    ],
+    "explanation": "Correct (D): the agent needs concise, actionable information; debugging detail belongs in the server log. A: a cut trace still does not say whether to retry or what to do. B: hides the failure and makes the code look clean. C: keeps the context cost and gives no recovery guidance."
+   }
+  },
+  {
+   "num": 46,
+   "domain": 3,
+   "skill": "Slash Commands and Skills",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://code.claude.com/docs/en/skills",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Uma skill `api-conventions` contém apenas diretrizes (formato de erro, paginação, nomes de rota) e declara `context: fork`. Ao ser invocada, volta um resumo vago, sem produzir nada, e o código gerado em seguida ignora as diretrizes. Qual é a melhor correção?",
+    "options": [
+     "Retirar context: fork, para que as diretrizes entrem na conversa em que o código é escrito.",
+     "Acrescentar agent: Explore, para que um subagente especializado leia as diretrizes antes de resumir.",
+     "Acrescentar allowed-tools com Read e Grep, para que o subagente consulte o código já existente.",
+     "Acrescentar argument-hint com o nome do endpoint, para que o desenvolvedor informe o alvo."
+    ],
+    "explanation": "Correta (A): com context: fork o conteúdo vira a tarefa de um subagente isolado; diretrizes sem tarefa não geram resultado útil e não ficam na conversa principal. B: trocar o tipo de subagente mantém o isolamento e a falta de tarefa; o Explore ainda é de leitura. C: liberar ferramentas não cria uma tarefa nem leva as diretrizes à conversa principal. D: a dica de argumento só ajuda no autocompletar; o conteúdo continua rodando isolado."
+   },
+   "en": {
+    "stem": "An `api-conventions` skill contains only guidelines (error format, pagination, route names) and declares `context: fork`. When invoked, it returns a vague summary without producing anything, and the code generated afterwards ignores the guidelines. What is the best fix?",
+    "options": [
+     "Remove context: fork, so the guidelines enter the conversation where the code is written.",
+     "Add agent: Explore, so that a specialized subagent reads the guidelines before summarizing.",
+     "Add allowed-tools with Read and Grep, so the subagent can consult the existing code base.",
+     "Add an argument-hint with the endpoint name, so the developer states what the target is."
+    ],
+    "explanation": "Correct (A): with context: fork the content becomes the task of an isolated subagent; guidelines without a task yield nothing useful and do not stay in the main conversation. B: changing the subagent type keeps the isolation and the missing task; Explore is also read-only. C: granting tools neither creates a task nor brings the guidelines into the main conversation. D: an argument hint only helps autocomplete; the content still runs in isolation."
+   }
+  },
+  {
+   "num": 47,
+   "domain": 4,
+   "skill": "Batch Processing",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um lote noturno de extração terminou com três tipos de resultado: a maioria `succeeded`; alguns `errored` com erro de requisição inválida (um parâmetro malformado gerado para um tipo de documento); e centenas `expired`. O que o pipeline deve fazer com os que não tiveram sucesso?",
+    "options": [
+     "Reenviar o lote inteiro sem alterações, porque qualquer falha parcial invalida os resultados já recebidos",
+     "Reenviar sem alterações os errored e os expired, pois nenhum dos dois chegou a gerar uma resposta do modelo",
+     "Descartar os expired, já que o modelo os recusou pelo conteúdo, e reenviar apenas os que vieram como errored",
+     "Reenviar os expired como estão e corrigir a construção das requisições inválidas antes de reenviar essas"
+    ],
+    "explanation": "Correta (D): expired significa que o lote atingiu o prazo antes de a requisição ser processada, então ela pode voltar como está; uma requisição inválida falha de novo se não for corrigida. A: os resultados bem-sucedidos continuam válidos e refazê-los só custa mais. B: reenviar a inválida sem mudança repete o erro. C: expiração não é recusa por conteúdo."
+   },
+   "en": {
+    "stem": "A nightly extraction batch ended with three kinds of result: most `succeeded`; some `errored` with an invalid request error (a malformed parameter generated for one document type); and hundreds `expired`. What should the pipeline do with the unsuccessful ones?",
+    "options": [
+     "Resubmit the whole batch unchanged, because any partial failure invalidates the results already received",
+     "Resubmit errored and expired requests unchanged, since neither of them got to produce a model response",
+     "Discard the expired ones, as the model refused them for their content, and resubmit only the errored ones",
+     "Resubmit the expired ones as they are, and fix how the invalid requests are built before resubmitting them"
+    ],
+    "explanation": "Correct (D): expired means the batch hit its time limit before the request was processed, so it can go back as is; an invalid request fails again unless fixed. A: successful results remain valid and redoing them only costs more. B: resubmitting the invalid one unchanged repeats the error. C: expiry is not a content refusal."
+   }
+  },
+  {
+   "num": 48,
+   "domain": 2,
+   "skill": "Built-in Tools",
+   "difficulty": "easy",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um engenheiro pede ao seu agente de produtividade que explique como funciona o cálculo de juros em um sistema legado de 4 mil arquivos. Nos logs, o agente começa lendo com Read todos os arquivos das maiores pastas, e o contexto fica quase cheio antes de ele chegar ao módulo relevante. Qual orientação o agente deveria seguir?",
+    "options": [
+     "Buscar com Grep os termos do domínio para achar pontos de entrada e então ler com Read só o que eles referenciam",
+     "Listar todos os arquivos com Glob e ler em ordem alfabética, resumindo cada um antes de abrir o seguinte",
+     "Ler primeiro os maiores arquivos do repositório, porque é neles que a regra de negócio tende a se concentrar",
+     "Concatenar o código com um comando no Bash e carregar o resultado de uma vez, para ter a visão do conjunto"
+    ],
+    "explanation": "Correta (A): a compreensão deve ser construída aos poucos, com Grep para localizar pontos de entrada e Read para seguir importações e fluxos, carregando conteúdo sob demanda. A (B) continua lendo tudo, só que em outra ordem, e os resumos também se acumulam. A (C) usa o tamanho como critério, que não indica relevância para juros. A (D) despeja o repositório inteiro na janela, agravando o problema."
+   },
+   "en": {
+    "stem": "An engineer asks your productivity agent to explain how interest calculation works in a legacy system with 4,000 files. In the logs, the agent starts by using Read on every file in the largest folders, and the context is almost full before it reaches the relevant module. What guidance should the agent follow?",
+    "options": [
+     "Use Grep on domain terms to find the entry points and then use Read only on what those files actually reference",
+     "List all files with Glob and read them in alphabetical order, writing a summary of each before opening the next one",
+     "Read the largest files in the repository first, because business rules tend to concentrate in them",
+     "Concatenate the code with a Bash command and load the result at once, to get a view of the whole"
+    ],
+    "explanation": "Correct (A): understanding should be built incrementally, with Grep to locate entry points and Read to follow imports and flows, loading content on demand. (B) still reads everything, just in another order, and the summaries pile up too. (C) uses size as the criterion, which says nothing about relevance to interest. (D) dumps the whole repository into the window, making the problem worse."
+   }
+  },
+  {
+   "num": 49,
+   "domain": 1,
+   "skill": "Workflow Enforcement and Handoff",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um agente de extração recebe uma pasta com os laudos do dia e deve gravar um registro por laudo. Em algumas execuções ele responde com `end_turn` e um texto de conclusão quando ainda há laudos sem registro, bem antes do limite de turnos. A regra é que nenhum laudo pode ficar de fora. O que fazer?",
+    "options": [
+     "Escrever no system prompt, em destaque, que o agente só pode encerrar depois de processar todos os laudos da pasta",
+     "Aumentar o limite de turnos da execução, para dar ao agente folga suficiente para chegar até o último laudo da pasta",
+     "Conferir no código se cada laudo tem registro e, se faltar algum, continuar o loop informando quais estão pendentes",
+     "Manter o loop ativo até o texto final do agente afirmar expressamente que todos os laudos da pasta foram concluídos"
+    ],
+    "explanation": "Correta (C): o código conhece a lista de entrada e os registros gravados, então pode verificar a conclusão de forma determinística e devolver ao agente o que falta, com um teto de tentativas. A: a instrução melhora a adesão, mas não garante a regra. B: a execução termina por end_turn antes do limite, então o limite não é a causa. D: a afirmação do modelo não prova que os registros existem."
+   },
+   "en": {
+    "stem": "An extraction agent receives a folder with the day's medical reports and must save one record per report. In some runs it answers with `end_turn` and a closing text while some reports still have no record, well before the turn limit. The rule is that no report may be left out. What should you do?",
+    "options": [
+     "State prominently in the system prompt that the agent may only finish after processing every report in the folder",
+     "Raise the turn limit of the run, so that the agent has enough slack to get all the way to the last report in it",
+     "Check in code that every report has a record and, if any is missing, continue the loop naming the pending ones",
+     "Keep the loop running until the agent's final text expressly states that all the reports in the folder are done"
+    ],
+    "explanation": "Correct (C): the code knows the input list and the saved records, so it can verify completion deterministically and tell the agent what is missing, with a cap on attempts. A: the instruction improves compliance but does not guarantee the rule. B: the run ends on end_turn before the limit, so the limit is not the cause. D: the model's statement does not prove the records exist."
+   }
+  },
+  {
+   "num": 50,
+   "domain": 3,
+   "skill": "Plan Mode vs Direct Execution",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://code.claude.com/docs/en/permission-modes",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Uma desenvolvedora pediu, em execução direta, para adicionar o campo \"moeda\" aos pedidos. Depois de duas edições, o Claude relata que o valor é consumido por três serviços e que há duas formas de modelar a mudança, com migrações de dados diferentes. Qual é a melhor ação agora?",
+    "options": [
+     "Passar para o modo de planejamento e pedir um plano que compare as duas modelagens antes de seguir.",
+     "Deixar o Claude concluir em execução direta e avaliar a modelagem escolhida ao revisar o diff final.",
+     "Pedir que implemente as duas modelagens em sequência nos mesmos arquivos e depois manter a melhor.",
+     "Dividir o pedido em um prompt por serviço, deixando cada um decidir a própria forma de modelar o campo."
+    ],
+    "explanation": "Correta (A): a tarefa revelou-se arquitetural, com várias abordagens e muitos arquivos, justamente o caso do modo de planejamento, que pode ser ativado no meio da sessão. B: revisar só no fim arrisca refazer migrações e código em três serviços. C: implementar as duas nos mesmos arquivos mistura mudanças e multiplica o retrabalho. D: decidir por serviço produz modelagens incompatíveis para o mesmo dado."
+   },
+   "en": {
+    "stem": "A developer asked Claude, in direct execution, to add a \"currency\" field to orders. After two edits, Claude reports that the amount is consumed by three services and that there are two ways to model the change, with different data migrations. What is the best action now?",
+    "options": [
+     "Switch to plan mode and ask for a plan that compares the two data models before making any further edits.",
+     "Let Claude finish in direct execution and judge the chosen data model when reviewing the final diff.",
+     "Ask it to implement both data models one after the other in those same files, and then keep the better one.",
+     "Split the request into one prompt per service, letting each one decide its own way to model the field."
+    ],
+    "explanation": "Correct (A): the task turned out to be architectural, with several approaches and many files, exactly the case for plan mode, which can be turned on mid-session. B: reviewing only at the end risks redoing migrations and code in three services. C: implementing both in the same files mixes changes and multiplies rework. D: deciding per service produces incompatible models for the same data."
+   }
+  },
+  {
+   "num": 51,
+   "domain": 2,
+   "skill": "Structured MCP Error Responses",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    0
+   ],
+   "source": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Uma ferramenta MCP do CI consulta um serviço de licenças e já faz internamente cinco tentativas com espera. Quando o serviço cai, ela devolve só \"tempo esgotado\", e o agente a chama de novo várias vezes, até o job estourar o limite de tempo. O que a ferramenta deveria devolver?",
+    "options": [
+     "isError true, falha transitória, quantas tentativas já fez e que não repita agora, seguindo com a lacuna declarada",
+     "isError true e retryable true, para que o agente continue chamando até que o serviço volte a responder ao job",
+     "Uma resposta de sucesso sem licenças problemáticas, para o job terminar dentro do tempo previsto pela equipe",
+     "A mesma mensagem de tempo esgotado, mas somente depois de aumentar para vinte as tentativas feitas por dentro"
+    ],
+    "explanation": "Correta (A): o retorno deve dizer a natureza da falha e o que já foi tentado; sem isso o agente multiplica as tentativas internas. Sabendo que não deve repetir agora, ele segue e declara que as licenças não foram verificadas. A (B) incentiva o laço que estoura o job. A (C) apresenta uma verificação que não ocorreu como aprovada. A (D) alonga cada chamada e continua sem orientar o agente."
+   },
+   "en": {
+    "stem": "A CI MCP tool queries a license service and already makes five attempts with backoff internally. When the service is down, it returns only \"timed out\", and the agent calls it again several times, until the job exceeds its time limit. What should the tool return?",
+    "options": [
+     "isError true, a transient failure, how many attempts were made and not to retry now, proceeding with the gap stated",
+     "isError true and retryable true, so that the agent keeps on calling until the service answers the job once again",
+     "A success response with no problematic licenses, so that the job finishes within the time the team planned for it",
+     "The same timeout message, but only after raising to twenty the number of attempts that are made on the inside"
+    ],
+    "explanation": "Correct (A): the response should state the nature of the failure and what was already tried; without that the agent multiplies the internal retries. Knowing it should not retry now, it moves on and states that licenses were not checked. (B) encourages the loop that blows the job. (C) presents a check that did not happen as passed. (D) makes each call longer and still gives the agent no guidance."
+   }
+  },
+  {
+   "num": 52,
+   "domain": 1,
+   "skill": "Agent SDK Hooks",
+   "difficulty": "easy",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://code.claude.com/docs/en/agent-sdk/hooks",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Seu agente de produtividade fica horas em uma mesma sessão. O estado do build muda ao longo do dia, e o agente precisa conhecer o estado atual a cada novo pedido do desenvolvedor, sem depender de se lembrar de consultá-lo. Usando o Agent SDK, o que implementar?",
+    "options": [
+     "Um trecho no system prompt, montado na abertura da sessão, com o estado do build naquele momento",
+     "Um hook UserPromptSubmit que consulte o build e acrescente o estado atual como contexto do pedido",
+     "Um hook PreCompact que consulte o build e grave o estado antes de cada resumo do histórico da sessão",
+     "Uma instrução no CLAUDE.md pedindo que o agente verifique o estado do build antes de cada resposta"
+    ],
+    "explanation": "Correta (B): o hook roda por código a cada pedido enviado e pode injetar contexto, então a informação chega sempre atualizada. A: o valor montado na abertura envelhece enquanto a sessão continua. C: a compactação não acontece a cada pedido, e o hook não entrega o estado no momento em que ele é necessário. D: a instrução depende de o modelo decidir consultar, o que o requisito quer evitar."
+   },
+   "en": {
+    "stem": "Your productivity agent stays in the same session for hours. The build status changes during the day, and the agent needs to know the current status on every new developer request, without depending on remembering to check it. Using the Agent SDK, what should you implement?",
+    "options": [
+     "A section of the system prompt, assembled when the session opens, with the build status at that moment",
+     "A UserPromptSubmit hook that queries the build and adds the current status as context for the request",
+     "A PreCompact hook that queries the build and records the status before each summary of the session history",
+     "A CLAUDE.md instruction asking the agent to check the build status before every answer it gives"
+    ],
+    "explanation": "Correct (B): the hook runs by code on every submitted prompt and can inject context, so the information always arrives up to date. A: a value assembled at session start goes stale while the session continues. C: compaction does not happen on every request, and the hook does not deliver the status when it is needed. D: the instruction depends on the model deciding to check, which the requirement aims to avoid."
+   }
+  },
+  {
+   "num": 53,
+   "domain": 1,
+   "skill": "Agentic Loops",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Sua ferramenta interna de exploração de código usa um loop agêntico escrito sobre a Messages API. Depois que alguém passou a incluir na mensagem de usuário um bloco de texto com o horário e o diretório atual, antes dos blocos `tool_result`, a requisição seguinte a um `tool_use` passou a falhar com erro 400, que acusa `tool_use` sem `tool_result` logo em seguida. Os IDs conferem. Qual é a correção?",
+    "options": [
+     "Enviar o texto em uma mensagem de usuário separada, entre a resposta do assistente e a mensagem com os resultados",
+     "Remover da mensagem do assistente os blocos tool_use já executados e enviar só o texto e os resultados obtidos",
+     "Colocar os blocos tool_result no início do conteúdo da mensagem de usuário e deixar o texto depois de todos eles",
+     "Passar o horário e o diretório para dentro do campo tool_use_id de cada resultado, sem criar bloco de texto"
+    ],
+    "explanation": "Correta (C): na mensagem de usuário que devolve resultados, os blocos tool_result precisam vir primeiro no array de conteúdo; qualquer texto vem depois de todos eles. A (A) está errada porque nenhuma mensagem pode ficar entre o tool_use do assistente e a mensagem com o tool_result. A (B) adultera o histórico: o conteúdo do assistente deve voltar inalterado, e sem o tool_use o resultado fica órfão. A (D) usa o identificador para transportar dados; ele precisa ser igual ao id do tool_use."
+   },
+   "en": {
+    "stem": "Your internal code exploration tool uses an agentic loop written on the Messages API. After someone started adding to the user message a text block with the time and current directory, placed before the `tool_result` blocks, the request that follows a `tool_use` began failing with a 400 error reporting `tool_use` without a `tool_result` immediately after. The IDs match. What is the fix?",
+    "options": [
+     "Send the text in a separate user message, placed between the assistant response and the message with the results",
+     "Remove from the assistant message the tool_use blocks already run and send only the text and the results obtained",
+     "Put the tool_result blocks at the start of the user message content and leave the added text after all of them",
+     "Move the time and directory into the tool_use_id field of each result, without creating any text block"
+    ],
+    "explanation": "Correct (C): in the user message that returns results, the tool_result blocks must come first in the content array; any text comes after all of them. (A) is wrong because no message may sit between the assistant tool_use and the message with the tool_result. (B) tampers with history: the assistant content must be sent back unchanged, and without the tool_use the result is orphaned. (D) uses the identifier to carry data; it must equal the id of the tool_use."
+   }
+  },
+  {
+   "num": 54,
+   "domain": 1,
+   "skill": "Task Decomposition",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "É preciso migrar 300 arquivos para uma nova API de logging. A mudança em cada arquivo é independente e segue o mesmo padrão. Em uma única sessão, o Claude acerta os primeiros e, perto do arquivo 60, começa a pular chamadas e misturar padrões. Como decompor?",
+    "options": [
+     "Manter a sessão única e rodar /compact a cada vinte arquivos, repetindo o padrão após cada resumo.",
+     "Listar os arquivos, ajustar o prompt testando em poucos e então rodar um claude -p separado para cada arquivo.",
+     "Criar em modo de planejamento um plano detalhado dos 300 arquivos e executá-lo inteiro na mesma sessão.",
+     "Abrir três sessões em paralelo, com cem arquivos cada uma, e revisar o resultado somente quando as três terminarem."
+    ],
+    "explanation": "Correta (B): subtarefas independentes e repetitivas pedem uma chamada por arquivo, cada uma com contexto limpo, validada antes em uma pequena amostra. A: compactar adia a degradação, mas o resumo perde detalhes e o contexto segue acumulando. C: o plano não reduz o contexto consumido ao executar 300 edições em sequência. D: cem arquivos por sessão continuam acima do ponto em que a qualidade caiu, e a revisão vem tarde."
+   },
+   "en": {
+    "stem": "You need to migrate 300 files to a new logging API. The change in each file is independent and follows the same pattern. In a single session, Claude gets the first ones right and, around file 60, starts skipping calls and mixing patterns. How should you decompose the work?",
+    "options": [
+     "Keep the single session and run /compact every twenty files, restating the pattern after each summary.",
+     "List the files, tune the prompt by testing on a few, and then run a separate claude -p call for each one of them.",
+     "Draft in plan mode a detailed plan covering all of the 300 files and then execute the whole of it in that same session.",
+     "Open three sessions with one hundred files each and review the output only once all three have finished."
+    ],
+    "explanation": "Correct (B): independent, repetitive subtasks call for one invocation per file, each with a clean context, validated first on a small sample. A: compaction delays the degradation, but the summary loses detail and context keeps piling up. C: a plan does not reduce the context consumed by 300 edits in sequence. D: a hundred files per session is still past the point where quality dropped, and review comes late."
+   }
+  },
+  {
+   "num": 55,
+   "domain": 4,
+   "skill": "Explicit Criteria",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://code.claude.com/docs/en/code-review-customize",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "A revisão automática comenta \"faltam testes\" em quase todo pull request, até em renomeações e ajustes de texto. Os desenvolvedores querem o aviso apenas quando ele for útil. Qual instrução de revisão tende a funcionar melhor?",
+    "options": [
+     "Pedir que o Claude seja criterioso com testes e só comente sobre a falta deles quando considerar isso realmente importante.",
+     "Pedir que o Claude comente a falta de testes apenas quando tiver alta confiança de que o time gostaria de ver o aviso.",
+     "Apontar falta de teste só quando mudar um comportamento sem que algum teste o exercite; ignorar renomeações e textos.",
+     "Limitar a revisão a um comentário sobre testes por pull request, escolhido entre os arquivos com mais linhas alteradas."
+    ],
+    "explanation": "Correta (C): o critério diz exatamente o que reportar e o que pular, por categoria verificável no código. A: \"criterioso\" e \"importante\" deixam o julgamento tão vago quanto antes. B: confiança autodeclarada não define o que conta como lacuna. D: reduz o volume, mas pode gastar o único comentário em um caso irrelevante e calar os reais."
+   },
+   "en": {
+    "stem": "The automated review comments \"tests are missing\" on almost every pull request, even on renames and copy tweaks. Developers want the warning only when it is useful. Which review instruction is likely to work best?",
+    "options": [
+     "Ask Claude to be judicious about tests and to comment on their absence only when it considers that truly important.",
+     "Ask Claude to mention missing tests only when it is highly confident that the team would want to see the warning.",
+     "Flag a missing test only when behavior changes and no existing test exercises it; skip renames and text edits.",
+     "Limit the review to one testing comment per pull request, chosen among the files with the most changed lines."
+    ],
+    "explanation": "Correct (C): the criterion states exactly what to report and what to skip, by categories that can be checked in the code. A: \"judicious\" and \"important\" leave the judgment as vague as before. B: self-reported confidence does not define what counts as a gap. D: cuts volume but may spend the single comment on an irrelevant case and silence real ones."
+   }
+  },
+  {
+   "num": 56,
+   "domain": 4,
+   "skill": "Batch Processing",
+   "difficulty": "easy",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Você envia 5 mil laudos em um lote da Message Batches API. O código grava o primeiro resultado no registro do primeiro laudo enviado, o segundo no segundo, e assim por diante. A auditoria encontrou dados de um paciente no registro de outro, embora as extrações estejam corretas. Qual é a correção?",
+    "options": [
+     "Enviar os laudos em lotes menores, de cem itens, para que os resultados voltem na mesma ordem do envio",
+     "Pedir no prompt que o modelo numere cada extração conforme a posição que o laudo ocupa dentro do lote",
+     "Dar a cada requisição um custom_id ligado ao laudo e associar cada resultado ao registro por esse valor",
+     "Ordenar os resultados pelo horário de conclusão de cada um antes de gravá-los nos registros dos laudos"
+    ],
+    "explanation": "Correta (C): os resultados de um lote podem vir em qualquer ordem; o custom_id é o que liga cada resultado à requisição que o gerou. A: lotes menores não garantem ordem. B: cada requisição é independente e o modelo não sabe sua posição no lote. D: a ordem de conclusão não corresponde à ordem de envio."
+   },
+   "en": {
+    "stem": "You send 5,000 medical reports in one Message Batches API batch. The code saves the first result into the record of the first report sent, the second into the second, and so on. An audit found one patient's data in another patient's record, although the extractions themselves are correct. What is the fix?",
+    "options": [
+     "Send the reports in smaller batches of one hundred, so that results come back in the same order they were sent",
+     "Ask in the prompt for the model to number each extraction by the position the report holds inside the batch",
+     "Give each request a custom_id tied to its report and match every result to its record using that value",
+     "Sort the results by the time at which each one completed before saving them into the report records"
+    ],
+    "explanation": "Correct (C): batch results can come back in any order; custom_id is what links each result to the request that produced it. A: smaller batches do not guarantee order. B: each request is independent and the model does not know its position in the batch. D: completion order does not match submission order."
+   }
+  },
+  {
+   "num": 57,
+   "domain": 3,
+   "skill": "Slash Commands and Skills",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    1
+   ],
+   "source": "https://code.claude.com/docs/en/skills",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "O repositório versiona a skill `/review` em `.claude/skills/`. Uma desenvolvedora quer uma variante mais rigorosa para uso próprio, sem mudar o que os colegas recebem e sem perder o acesso à versão do time. O que ela deve fazer?",
+    "options": [
+     "Criar a variante em ~/.claude/skills/ com o mesmo nome review, ao lado da do time.",
+     "Criar a variante na pasta pessoal ~/.claude/skills/ com um nome diferente, como review-estrito.",
+     "Editar a skill do projeto e pedir aos colegas que ignorem as regras extras que aparecerem.",
+     "Criar em .claude/skills/ uma segunda skill, review-estrito, e versioná-la junto no repositório."
+    ],
+    "explanation": "Correta (B): a skill pessoal fica só na máquina dela, e o nome diferente mantém /review do time disponível. A: com o mesmo nome, a skill pessoal tem precedência e /review deixa de executar a do time. C: editar a skill versionada muda o comportamento para todos. D: uma skill versionada no repositório chega a todos os colegas, o que ela quer evitar."
+   },
+   "en": {
+    "stem": "The repository versions a `/review` skill in `.claude/skills/`. A developer wants a stricter variant for her own use, without changing what teammates get and without losing access to the team version. What should she do?",
+    "options": [
+     "Create the variant in ~/.claude/skills/ with the same name review, next to the team one.",
+     "Create the variant in her personal ~/.claude/skills/ folder under a different name, such as strict-review.",
+     "Edit the project skill itself and ask teammates to ignore whatever extra rules show up when they run it.",
+     "Create a second skill, strict-review, inside .claude/skills/ and commit it to the shared team repository."
+    ],
+    "explanation": "Correct (B): a personal skill stays on her machine only, and the different name keeps the team /review available. A: with the same name, the personal skill takes precedence and /review stops running the team one. C: editing the versioned skill changes behavior for everyone. D: a skill committed to the repository reaches every teammate, which she wants to avoid."
+   }
+  },
+  {
+   "num": 58,
+   "domain": 4,
+   "skill": "Explicit Criteria",
+   "difficulty": "medium",
+   "n": 1,
+   "answer": [
+    2
+   ],
+   "source": "https://code.claude.com/docs/en/code-review-customize",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "A revisão automática comenta, em pull requests pequenos, defeitos antigos de funções vizinhas que o PR não alterou nem passou a usar. Os autores dispensam esses comentários em bloco e acabam dispensando junto os do código novo. O objetivo do job é revisar a mudança. Qual instrução é a melhor?",
+    "options": [
+     "Pedir que o Claude foque principalmente no que for mais relevante para o autor e evite comentários desnecessários",
+     "Limitar a revisão aos três achados mais graves de cada pull request, sejam eles de código antigo ou de código novo",
+     "Reportar só o que a mudança introduz ou passa a expor; deixar de fora defeitos anteriores não afetados por ela",
+     "Passar ao Claude apenas as linhas adicionadas, sem os arquivos ao redor, para que ele não veja o código antigo"
+    ],
+    "explanation": "Correta (C): o critério diz o que entra e o que fica de fora por uma condição verificável, a relação do problema com a mudança. A (A) é vaga sobre o que é relevante. A (B) limita a quantidade, mas os defeitos antigos ainda podem ocupar as três vagas. A (D) retira o contexto necessário para julgar se a mudança quebra algo ou passa a expor um defeito existente."
+   },
+   "en": {
+    "stem": "On small pull requests, the automated review comments on old defects in neighboring functions that the PR neither changed nor started to use. Authors dismiss these comments in bulk and end up dismissing the ones about new code too. The job's goal is to review the change. Which instruction is best?",
+    "options": [
+     "Ask Claude to focus mainly on whatever is most relevant to the author and to avoid unnecessary comments",
+     "Limit the review to the three most severe findings of each pull request, whether in old code or new code",
+     "Report only what the change introduces or newly exposes; leave out earlier defects that it does not affect",
+     "Give Claude only the added lines, without the surrounding files, so that it never sees the older code"
+    ],
+    "explanation": "Correct (C): the criterion states what is in and what is out by a checkable condition, how the problem relates to the change. (A) is vague about what is relevant. (B) caps the quantity, but old defects can still take all three slots. (D) removes the context needed to judge whether the change breaks something or newly exposes an existing defect."
+   }
+  },
+  {
+   "num": 59,
+   "domain": 2,
+   "skill": "Structured MCP Error Responses",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Uma ferramenta MCP de OCR devolve `isError: true` com o texto \"OCR falhou\" tanto quando o serviço está sobrecarregado quanto quando o PDF está protegido por senha. O agente repete várias vezes os protegidos e abandona cedo os que falharam por sobrecarga. O que o servidor deve fazer?",
+    "options": [
+     "Devolver os dois casos como erro de protocolo JSON-RPC, deixando que o cliente decida repetir ou não a chamada",
+     "Repetir internamente sem limite até o OCR responder, para que o agente nunca precise ver nenhuma falha",
+     "Devolver texto vazio como sucesso no PDF protegido e reservar isError apenas para os casos de sobrecarga",
+     "Informar a categoria e se vale repetir: transitória na sobrecarga; no PDF com senha, não repetível e o motivo"
+    ],
+    "explanation": "Correta (D): com a categoria e a indicação de repetição, o agente repete o que é transitório e encaminha o documento protegido a outro tratamento. A: erro de protocolo não leva ao modelo a distinção de que ele precisa. B: repetir sem limite nunca resolve o PDF com senha e trava o fluxo. C: sucesso vazio faz o documento parecer sem conteúdo."
+   },
+   "en": {
+    "stem": "An MCP OCR tool returns `isError: true` with the text \"OCR failed\" both when the service is overloaded and when the PDF is password protected. The agent retries protected files several times and gives up early on overload failures. What should the server do?",
+    "options": [
+     "Return both cases as JSON-RPC protocol errors, leaving it to the client to decide whether to retry the call",
+     "Retry internally with no limit until OCR responds, so that the agent never needs to see any failure at all",
+     "Return empty text as success for the protected PDF and reserve isError only for the overload cases",
+     "State the category and whether to retry: transient on overload; on a locked PDF, not retryable and why"
+    ],
+    "explanation": "Correct (D): with the category and retry indication, the agent retries what is transient and routes the protected document elsewhere. A: a protocol error does not give the model the distinction it needs. B: unlimited retries never fix a locked PDF and stall the flow. C: empty success makes the document look like it has no content."
+   }
+  },
+  {
+   "num": 60,
+   "domain": 1,
+   "skill": "Coordinator-Subagent Orchestration",
+   "difficulty": "hard",
+   "n": 1,
+   "answer": [
+    3
+   ],
+   "source": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "verified": "2026-12",
+   "pt": {
+    "stem": "Um engenheiro pede a mudança do contrato de uma interface central e a adaptação de quem a implementa e consome. O coordenador dividiu o trabalho entre cinco subagentes em paralelo, um por pasta. Cada um tomou decisões próprias sobre nomes e tratamento de erro, o projeto não compila e o custo foi alto. Qual é o melhor redesenho?",
+    "options": [
+     "Manter os cinco em paralelo e pedir que cada um consulte o coordenador sempre que tiver qualquer dúvida de nome",
+     "Aumentar para um subagente por arquivo, reduzindo o escopo de cada um e, com isso, a chance de divergência",
+     "Manter os cinco em paralelo e acrescentar um sexto subagente que corrija os erros de compilação no final",
+     "Deixar um único agente definir o contrato e adaptar o código, usando subagentes só para levantar os usos"
+    ],
+    "explanation": "Correta (D): há muitas dependências e decisões compartilhadas, um tipo de tarefa que se presta mal a agentes paralelos; um agente mantém as decisões coerentes, e a busca de usos, que é independente, pode ser delegada. A (A) cria um vaivém constante e não dá aos demais as decisões já tomadas. A (B) fragmenta ainda mais e aumenta as divergências. A (C) trata o sintoma, com um reparo tardio de decisões incompatíveis."
+   },
+   "en": {
+    "stem": "An engineer asks to change the contract of a central interface and adapt everything that implements and consumes it. The coordinator split the work among five parallel subagents, one per folder. Each made its own decisions about names and error handling, the project does not compile, and the cost was high. What is the best redesign?",
+    "options": [
+     "Keep the five in parallel and ask each one to consult the coordinator whenever it has any naming question",
+     "Go up to one subagent per file, reducing the scope of each and, with it, the chance of divergence",
+     "Keep the five in parallel and add a sixth subagent that fixes the compilation errors at the end",
+     "Let a single agent define the contract and adapt the code, using subagents only to gather the usages"
+    ],
+    "explanation": "Correct (D): there are many dependencies and shared decisions, a kind of task poorly suited to parallel agents; one agent keeps the decisions consistent, and the search for usages, which is independent, can be delegated. (A) creates constant back-and-forth and still does not give the others the decisions already made. (B) fragments even more and increases divergence. (C) treats the symptom, with a late repair of incompatible decisions."
+   }
+  }
+ ]
+}
